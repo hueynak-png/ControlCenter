@@ -4,14 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-13
 
 ### Added
-- Zero-dependency unit test suite (`tests/ControlCenter.Tests.cs` and `run-tests.ps1`) covering shared IPC memory-mapped snapshots, named pipe command server/client, cross-process `DdcCiBus` mutual exclusion, `PlatformUtil`, module models, and `*.example.json` schema validation.
-- Integrated `.\run-tests.ps1` into GitHub Actions CI (`Build Windows Binaries` workflow).
+- **Bilingual UI Localization (`en-US` / `zh-CN`)**: Added `Shared/UiLocalizer.cs` and a `LanguagePreference` (`auto` / `zh` / `en`) selector in `ControlCenter` Preferences, localizing the ControlCenter main popover, Audio/FPS/Services/Preferences subviews, and tray menu/tooltip.
+- **Expanded Hardware Telemetry (`MiniScreen`)**:
+  - Added `AmdAdlGpuSensor` for native AMD Radeon GPU telemetry via dynamically loaded official ADL (`atiadlxx.dll` / `atiadlxy.dll`) covering temperature, utilization, core clock, fan speed, and Overdrive6 power.
+  - Added `GenericHardwareSensor` fallback for Intel / non-Ryzen-Master CPUs (Registry + live `% Processor Performance` clock + ACPI WMI thermal zone temperature) and Intel Arc / integrated / generic WDDM GPUs (3D Engine utilization & Dedicated Adapter Memory counters).
+- **Zero-Dependency Unit Test Suite & CI Gate**: Added `tests/ControlCenter.Tests.cs` (23 unit tests) and `run-tests.ps1`, integrated into GitHub Actions CI (`Build Windows Binaries` workflow).
 
 ### Fixed
-- Updated `ControlCenter/controlcenter.example.json` to `SchemaVersion: 2` with `EnableAcrylicBackdrop` and `SelfHealingEnabled` fields.
+- Updated `ControlCenter/controlcenter.example.json` to `SchemaVersion: 2` with `LanguagePreference`, `EnableAcrylicBackdrop`, and `SelfHealingEnabled`.
+- Gracefully omit zero temperature/power labels in ControlCenter telemetry tiles when fallback sensors do not expose those metrics.
 
 ## [1.0.0] - 2026-12-13
 

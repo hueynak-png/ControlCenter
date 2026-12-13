@@ -1,6 +1,7 @@
 {
   "SchemaVersion": 2,
   "ThemePreference": "auto",
+  "LanguagePreference": "auto",
   "EnableAcrylicBackdrop": true,
   "SelfHealingEnabled": true,
   "AutoTakeoverTrayIcons": true,

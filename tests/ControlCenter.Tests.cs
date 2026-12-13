@@ -106,6 +106,13 @@ namespace ControlCenterTests
             Run("MiniScreen.ExampleConfig.DeserializesCleanly", TestMiniScreenExampleJson);
             Run("MiniScreen.FpsSessionTracker.IgnoresInvalidDeltasSafely", TestFpsSessionTrackerGuards);
 
+            // 9. Bilingual UI Localizer
+            Run("Shared.UiLocalizer.PreferenceResolutionAndTranslation", TestUiLocalizer);
+
+            // 10. Expanded Hardware Sensors (AMD ADL + Generic Intel/WDDM Fallback)
+            Run("MiniScreen.GenericHardwareSensor.NameCleaningAndAcpiTemp", TestGenericHardwareSensorHelpers);
+            Run("MiniScreen.AmdAdlGpuSensor.PowerDecodeAndSafeInit", TestAmdAdlGpuSensorHelpers);
+
             Console.WriteLine("-------------------------------------");
             Console.WriteLine("Passed: " + _passed + ", Failed: " + _failed);
             return _failed == 0 ? 0 : 1;
@@ -524,6 +531,68 @@ namespace ControlCenterTests
                 tracker.RecordRawFrameDelta(1234, 3000.0);
                 tracker.RecordRawFrameDelta(1234, 16.6);
                 Assert.IsTrue(tracker.LogFilePath.EndsWith("fps-sessions.log", StringComparison.OrdinalIgnoreCase), "LogFilePath");
+            }
+        }
+
+        private static void TestUiLocalizer()
+        {
+            Assert.AreEqual("en", UiLocalizer.NormalizePreference("en-US"), "normalize en-US");
+            Assert.AreEqual("zh", UiLocalizer.NormalizePreference("zh-CN"), "normalize zh-CN");
+            Assert.AreEqual("auto", UiLocalizer.NormalizePreference("unknown"), "normalize unknown -> auto");
+
+            Assert.IsFalse(UiLocalizer.ResolveIsEnglish("auto", "zh-CN"), "auto + zh-CN -> Chinese");
+            Assert.IsTrue(UiLocalizer.ResolveIsEnglish("auto", "en-US"), "auto + en-US -> English");
+            Assert.IsTrue(UiLocalizer.ResolveIsEnglish("en", "zh-CN"), "explicit en overrides zh-CN");
+            Assert.IsFalse(UiLocalizer.ResolveIsEnglish("zh", "en-US"), "explicit zh overrides en-US");
+
+            string prev = UiLocalizer.Preference;
+            try
+            {
+                UiLocalizer.SetPreference("en");
+                Assert.AreEqual("ControlCenter", UiLocalizer.T("控制中心", "ControlCenter"), "T in en");
+                Assert.AreEqual("Home", UiLocalizer.TranslateModeName("在家模式", "home"), "mode Home");
+                Assert.AreEqual("Game", UiLocalizer.TranslateModeName("游戏模式", "gaming"), "mode Game");
+                Assert.IsTrue(UiLocalizer.TranslateModeSubtitle("高性能 · 永不熄屏").Contains("High Perf"), "subtitle translation");
+
+                UiLocalizer.SetPreference("zh");
+                Assert.AreEqual("控制中心", UiLocalizer.T("控制中心", "ControlCenter"), "T in zh");
+                Assert.AreEqual("在家模式", UiLocalizer.TranslateModeName("在家模式", "home"), "zh passthrough");
+            }
+            finally
+            {
+                UiLocalizer.SetPreference(prev);
+            }
+        }
+
+        private static void TestGenericHardwareSensorHelpers()
+        {
+            Assert.AreEqual("Core i7-14700K", MiniScreen.GenericHardwareSensor.CleanCpuName("Intel(R) Core(TM) i7-14700K CPU @ 3.40GHz"), "Intel CPU clean");
+            Assert.AreEqual("Ryzen 7 7800X3D", MiniScreen.GenericHardwareSensor.CleanCpuName("AMD Ryzen 7 7800X3D 8-Core Processor"), "AMD CPU clean");
+            Assert.AreEqual("Radeon RX 7900 XTX", MiniScreen.GenericHardwareSensor.CleanGpuName("AMD Radeon(TM) RX 7900 XTX"), "AMD GPU clean");
+            Assert.AreEqual("Arc A770", MiniScreen.GenericHardwareSensor.CleanGpuName("Intel(R) Arc(TM) A770 Graphics"), "Intel Arc GPU clean");
+
+            Assert.AreEqual(45.0f, MiniScreen.GenericHardwareSensor.KelvinTenthsToCelsius(3182), "45.0C from 3182 dK");
+            Assert.AreEqual(0f, MiniScreen.GenericHardwareSensor.KelvinTenthsToCelsius(1000), "out-of-range low temp -> 0");
+            Assert.AreEqual(0f, MiniScreen.GenericHardwareSensor.KelvinTenthsToCelsius(5000), "out-of-range high temp -> 0");
+
+            using (MiniScreen.GenericHardwareSensor gen = new MiniScreen.GenericHardwareSensor())
+            {
+                Assert.IsTrue(!string.IsNullOrEmpty(gen.CpuName), "registry CPU name populated");
+                MiniScreen.HardwareSnapshot snap = new MiniScreen.HardwareSnapshot();
+                gen.SampleCpuFallback(snap);
+                Assert.IsTrue(snap.CpuAvailable, "generic CPU fallback sets CpuAvailable");
+            }
+        }
+
+        private static void TestAmdAdlGpuSensorHelpers()
+        {
+            Assert.AreEqual(125.0f, MiniScreen.AmdAdlGpuSensor.DecodeOverdrive6PowerWatts(125 * 256), "Q8.8 power decode");
+            Assert.AreEqual(0f, MiniScreen.AmdAdlGpuSensor.DecodeOverdrive6PowerWatts(-10), "negative power -> 0");
+
+            using (MiniScreen.AmdAdlGpuSensor adl = new MiniScreen.AmdAdlGpuSensor())
+            {
+                // Must initialize/dispose cleanly even on systems without AMD GPU drivers
+                Assert.NotNull(adl.GpuName, "GpuName never null");
             }
         }
     }

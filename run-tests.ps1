@@ -24,13 +24,16 @@ try {
         (Join-Path $repoRoot "Shared\LittleToolsIpc.cs"),
         (Join-Path $repoRoot "Shared\DdcCiBus.cs"),
         (Join-Path $repoRoot "Shared\PlatformUtil.cs"),
+        (Join-Path $repoRoot "Shared\UiLocalizer.cs"),
         (Join-Path $repoRoot "ControlCenter\src\Models.cs"),
         (Join-Path $repoRoot "BatteryHub\src\Models.cs"),
         (Join-Path $repoRoot "PowerModeSwitcher\src\Models.cs"),
         (Join-Path $repoRoot "PowerModeSwitcher\src\PowerManager.cs"),
         (Join-Path $repoRoot "PowerModeSwitcher\src\MonitorControl.cs"),
         (Join-Path $repoRoot "MiniScreen\src\Models.cs"),
-        (Join-Path $repoRoot "MiniScreen\src\FpsSessionTracker.cs")
+        (Join-Path $repoRoot "MiniScreen\src\FpsSessionTracker.cs"),
+        (Join-Path $repoRoot "MiniScreen\src\AmdAdlGpuSensor.cs"),
+        (Join-Path $repoRoot "MiniScreen\src\GenericHardwareSensor.cs")
     )
 
     $args = @(
@@ -42,6 +45,7 @@ try {
         "/reference:System.dll",
         "/reference:System.Core.dll",
         "/reference:System.Drawing.dll",
+        "/reference:System.Management.dll",
         "/reference:System.Runtime.Serialization.dll",
         "/reference:System.Xml.dll",
         "/reference:$wpfDir\WindowsBase.dll",

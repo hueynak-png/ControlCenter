@@ -35,6 +35,7 @@
 - **主副屏硬件亮度调节**：主显示器通过 DDC/CI (`dxva2.dll`) 直接调节硬件背光（笔记本自动回退至 WMI 亮度接口），同时支持联动调节桌面副屏亮度与背光开关。
 - **实时硬件状态与帧率历史**：实时展示 CPU/GPU 温度、功耗、网络延迟以及近期游戏会话的平均帧率与 1% Low 帧记录。
 - **无线外设电量环**：实时同步 `BatteryHub` 的鼠标、耳机、手柄电量状态。
+- **中英文双语界面 (`zh-CN` / `en-US`)**：默认跟随 Windows 系统语言，也可在偏好设置中随时切换 `自动 / 中文 / English`。
 - **30 秒闪退自愈与统一配置备份**：内置心跳守护，后台子工具异常退出时自动静默拉起；支持一键打包导出/还原全部 4 个工具的 JSON 配置。
 
 ### 2. PowerModeSwitcher (`PowerModeSwitcher.exe`)
@@ -47,7 +48,8 @@
 - **40×32 脏块差分渲染**：按 40×32 瓦片对比帧缓冲变化并仅发送脏区域；当变化面积达到 ≥65% 时自动合并为整帧刷新，兼顾流畅度与串口带宽。
 - **零注入硬件与帧率监控**：
   - 基于 Windows ETW (`Microsoft-Windows-DXGI`) 采集游戏帧率与 1% Low 帧（可选 RTSS 共享内存回退），**不向游戏注入任何 DLL**，兼容 CS2 信任模式等严格反作弊环境。
-  - 按需动态加载用户已安装的官方驱动 DLL：AMD Ryzen Master SDK (`Platform.dll`，含 3.0.x ABI 布局保护) 与 NVIDIA NVML (`nvml.dll`)。
+  - CPU 遥测优先使用 AMD Ryzen Master SDK（`Platform.dll`，含 3.0.x ABI 布局保护），未安装或 Intel 平台自动回退至 Windows 性能计数器实时频率与 ACPI WMI 热区温度。
+  - GPU 遥测按优先级支持 NVIDIA NVML（`nvml.dll`）、AMD Radeon ADL（`atiadlxx.dll` / `atiadlxy.dll`）以及 Intel Arc / 核显 / 通用 WDDM GPU 性能计数器（3D 负载与专用显存），均按需动态加载，不携带任何第三方二进制。
   - 内置 `AnomalyLogger`，在发生掉帧或网络延迟尖刺时自动记录当时的前 2 名后台高 CPU 占用进程。
 
 ### 4. BatteryHub (`BatteryHub.exe`)
@@ -63,8 +65,8 @@
 - **硬件支持说明**：
   - **基础功能**（电源计划、CoreAudio 音频切换、闭麦、WMI 亮度、蓝牙/XInput 电量）：适用于常规 Windows 台式机与笔记本。
   - **桌面显示器亮度与 VCP 预设**：需显示器 OSD 开启 DDC/CI 支持。
-  - **GPU 遥测**：支持已安装官方驱动（`nvml.dll`）的 NVIDIA 显卡。
-  - **CPU 温度/功耗**：安装 AMD Ryzen Master（`Platform.dll`）时读取精确封装温功耗，否则自动回退至 Windows 性能计数器。
+  - **GPU 遥测**：支持 NVIDIA（`nvml.dll`）、AMD Radeon（`atiadlxx.dll` / `atiadlxy.dll`）以及 Intel Arc / 核显 / 通用 WDDM GPU（Windows 性能计数器）。
+  - **CPU 温度/功耗/频率**：安装 AMD Ryzen Master（`Platform.dll`）时读取精确封装温功耗，Intel 及其他平台自动回退至 Windows 性能计数器（实时频率/负载）与 ACPI WMI 热区温度。
   - **USB 桌面副屏**：可选组件，适配 Turing Smart Screen / TURZX 3.5 寸 480×320 USB 副屏（`CH340` / `VID_1A86&PID_5722`）。
 - **权限说明**：
   - `ControlCenter`、`PowerModeSwitcher`、`BatteryHub` 均以普通用户权限运行。
@@ -144,8 +146,8 @@ cd ControlCenter
 
 ## 已知限制
 
-- **界面语言**：当前桌面界面文案为简体中文，英文/双语本地化在后续路线图中。
-- **硬件传感器覆盖**：GPU 直采当前支持 NVIDIA (`nvml.dll`)，CPU 封装温功耗直采当前支持安装有 Ryzen Master 的 AMD 处理器；Intel CPU 与 AMD GPU 原生传感器尚未接入。
+- **界面语言**：`ControlCenter` 主控界面已支持中英双语（自动跟随系统或手动切换）；三个后台子工具的独立原生面板目前仍为简体中文。
+- **回退传感器限制**：Intel CPU 或未安装 Ryzen Master 的平台上，CPU 温度取决于主板 BIOS 是否暴露 ACPI 热区，且不借助内核驱动无法读取封装功耗；通用 WDDM GPU 回退模式提供负载与显存占用，不含温度与风扇转速。
 - **USB 副屏型号**：`MiniScreen` 当前适配 Turing Smart Screen / TURZX 3.5 寸（480×320）串口副屏。
 - **二进制未签名**：Release 产物未进行商业代码签名，首次运行可能触发 Windows SmartScreen 提示（可通过校验 `SHA256SUMS.txt` 或自行执行 `.\build-all.ps1` 源码编译验证）。
 - **2.4G 外设协议差异**：各厂商私有 2.4G 鼠标接收器 HID 协议各不相同，当前已支持迈从 2.4G、罗技 HID++ 2.0、蓝牙/BLE、标准 HID 电池页及主流游戏手柄。
@@ -154,8 +156,9 @@ cd ControlCenter
 
 ## 后续路线图
 
-- [ ] 英文 / 简体中文双语 UI 本地化支持
-- [ ] 扩展更多 CPU / GPU 原生遥测接口（AMD ADL / Intel GPU / 非 Ryzen Master 回退）
+- [x] `ControlCenter` 英文 / 简体中文双语 UI 本地化支持
+- [x] 扩展更多 CPU / GPU 原生遥测接口（AMD ADL / Intel 与 WDDM GPU / 非 Ryzen Master 回退）
+- [ ] 将英文 UI 本地化扩展至三个独立后台子工具面板
 - [ ] 扩充更多 2.4G 无线鼠标/耳机 HID 电量协议适配
 - [x] 在 GitHub Actions CI 中接入自动化单元测试（`.\run-tests.ps1`）
 - [ ] 随用户规模增长提供 MSI / Winget 安装包支持

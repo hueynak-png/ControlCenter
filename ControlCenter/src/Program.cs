@@ -22,7 +22,8 @@ namespace ControlCenter
             if (args != null && args.Length >= 2 &&
                 string.Equals(args[0], "--preview", StringComparison.OrdinalIgnoreCase))
             {
-                return RunPreviewCapture(args[1]);
+                string langOverride = args.Length >= 3 ? args[2] : null;
+                return RunPreviewCapture(args[1], langOverride);
             }
 
             bool trayOnly = false;
@@ -78,7 +79,7 @@ namespace ControlCenter
             return app.Run();
         }
 
-        private static int RunPreviewCapture(string outDir)
+        private static int RunPreviewCapture(string outDir, string langOverride)
         {
             Directory.CreateDirectory(outDir);
             Application app = new Application();
@@ -86,6 +87,11 @@ namespace ControlCenter
 
             using (TrayController controller = new TrayController(null, false))
             {
+                if (!string.IsNullOrEmpty(langOverride))
+                {
+                    controller.Config.LanguagePreference = UiLocalizer.NormalizePreference(langOverride);
+                    UiLocalizer.SetPreference(controller.Config.LanguagePreference);
+                }
                 PopoverWindow win = controller.Popover;
                 win.SuppressAutoHide = true;
                 win.ForceOpaquePreview = true;

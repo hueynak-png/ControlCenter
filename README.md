@@ -16,11 +16,11 @@ Built directly on inbox .NET Framework 4.0 and WPF without NuGet packages, Elect
 
 | Control Center (Dark) | Control Center (Light) |
 | :---: | :---: |
-| ![ControlCenter Dark Mode](docs/screenshots/cc-dark-main.png) | ![ControlCenter Light Mode](docs/screenshots/cc-light-main.png) |
+| ![ControlCenter Dark Mode](docs/screenshots/cc-dark-main-en.png) | ![ControlCenter Light Mode](docs/screenshots/cc-light-main-en.png) |
 
-| Audio Output Switcher | Decoupled Background Services |
+| Preferences & Language Switcher | Audio Output Switcher |
 | :---: | :---: |
-| ![Audio Output Switcher](docs/screenshots/cc-dark-audio.png) | ![Background Services](docs/screenshots/cc-dark-services.png) |
+| ![Preferences](docs/screenshots/cc-dark-settings-en.png) | ![Audio Output Switcher](docs/screenshots/cc-dark-audio.png) |
 
 ---
 
@@ -35,6 +35,7 @@ ControlCenter is organized as a unified frontend (`ControlCenter.exe`) paired wi
 - **Hardware Display Brightness**: Controls desktop monitor backlight via DDC/CI (`dxva2.dll`) with WMI laptop panel fallback, plus brightness/backlight control for the USB secondary screen.
 - **Live Telemetry & FPS History**: Displays CPU/GPU temperature, power draw, network latency, and recent game FPS / 1% Low session records streamed from `MiniScreen`.
 - **Peripheral Battery Rings**: Shows live battery percentages for wireless mice, headsets, and gamepads streamed from `BatteryHub`.
+- **Bilingual UI (`en-US` / `zh-CN`)**: Automatically follows your Windows UI language or lets you switch between `Auto`, `中文`, and `English` in Preferences.
 - **Self-Healing & Unified Backup**: 30-second heartbeat watchdog restarts crashed workers automatically, and a built-in backup/restore tool exports or imports all four JSON configs in one step.
 
 ### 2. PowerModeSwitcher (`PowerModeSwitcher.exe`)
@@ -47,7 +48,8 @@ ControlCenter is organized as a unified frontend (`ControlCenter.exe`) paired wi
 - **Dirty-Tile Differential Rendering**: Splits the framebuffer into 40×32 tiles and pushes only changed regions, automatically coalescing into a full-frame transfer when dirty coverage reaches ≥65%.
 - **Zero-Injection FPS & Hardware Telemetry**:
   - Measures FPS and 1% Low via Windows ETW (`Microsoft-Windows-DXGI`) with optional RTSS shared-memory fallback—no DLL injection into games (compatible with strict anti-cheat modes such as CS2 Trusted Mode).
-  - Reads CPU telemetry via AMD Ryzen Master SDK (`Platform.dll`, with 3.0.x ABI layout guard) and GPU metrics via NVIDIA NVML (`nvml.dll`), dynamically loaded only when installed by the user's official drivers.
+  - Reads CPU telemetry via AMD Ryzen Master SDK (`Platform.dll`, with 3.0.x ABI layout guard) with universal fallback for Intel / non-Ryzen-Master CPUs (Windows Registry + Performance Counters + ACPI WMI thermal zones).
+  - Reads GPU metrics via NVIDIA NVML (`nvml.dll`), AMD Radeon ADL (`atiadlxx.dll` / `atiadlxy.dll`), or Windows WDDM GPU Engine / Adapter Memory Performance Counters (Intel Arc / integrated GPUs)—all dynamically loaded only when installed by the user's official drivers.
   - Logs frame-drop and latency spikes (`AnomalyLogger`) along with the top-2 background CPU consumers.
 
 ### 4. BatteryHub (`BatteryHub.exe`)
@@ -63,8 +65,8 @@ ControlCenter is organized as a unified frontend (`ControlCenter.exe`) paired wi
 - **Hardware Support**:
   - **Core features** (power plans, CoreAudio, volume/mic mute, WMI brightness, Bluetooth/XInput battery): Works on standard Windows PCs and laptops.
   - **Monitor brightness & VCP presets**: Requires a desktop monitor with DDC/CI enabled in its OSD.
-  - **GPU telemetry**: Requires an NVIDIA GPU with standard GeForce/Studio drivers (`nvml.dll`).
-  - **CPU temperature/power**: Uses AMD Ryzen Master SDK (`Platform.dll`) when AMD Ryzen Master is installed; falls back to Windows Performance Counters otherwise.
+  - **GPU telemetry**: Supports NVIDIA GPUs (`nvml.dll`), AMD Radeon GPUs (`atiadlxx.dll` / `atiadlxy.dll`), and Intel Arc / integrated / generic WDDM GPUs (Windows Performance Counters).
+  - **CPU temperature/power/clock**: Uses AMD Ryzen Master SDK (`Platform.dll`) when installed; falls back to Windows Performance Counters (live clock & load) and ACPI WMI thermal zones on Intel and non-Ryzen-Master systems.
   - **Secondary USB screen**: Optional; targets Turing Smart Screen / TURZX 3.5" 480×320 USB displays (`CH340` / `VID_1A86&PID_5722`).
 - **Administrator Privileges**:
   - `ControlCenter`, `PowerModeSwitcher`, and `BatteryHub` run as standard user processes.
@@ -145,8 +147,8 @@ Run the zero-dependency unit test suite (covers shared IPC memory-mapped snapsho
 
 ## Known Limitations
 
-- **UI Localization**: The desktop UI is currently written in Simplified Chinese; English UI localization is planned.
-- **CPU / GPU Telemetry Coverage**: Direct GPU metrics currently target NVIDIA (`nvml.dll`), and direct CPU package temperature/power targets AMD Ryzen CPUs with Ryzen Master installed. Intel CPU / AMD GPU vendor-native sensors are not yet implemented.
+- **UI Localization**: `ControlCenter` supports `en-US` and `zh-CN` (auto-detected or selectable in Preferences); the standalone native panels of the three background workers (`PowerModeSwitcher`, `MiniScreen`, `BatteryHub`) are currently Simplified Chinese.
+- **CPU / GPU Telemetry Fallback Limits**: On Intel CPUs or systems without AMD Ryzen Master, CPU temperature depends on OEM ACPI thermal zone availability (`MSAcpi_ThermalZoneTemperature`) and package power draw is not exposed without kernel drivers. On generic WDDM GPUs without NVML/ADL, utilization and dedicated VRAM are reported without GPU temperature/fan metrics.
 - **USB Secondary Display**: `MiniScreen` currently targets Turing Smart Screen / TURZX 3.5" (480×320) Revision A/B serial displays.
 - **Unsigned Binaries**: Release binaries are not Authenticode code-signed; Windows SmartScreen may prompt on first launch (you can verify SHA-256 hashes or build directly from source in seconds with `.\build-all.ps1`).
 - **2.4 GHz HID Battery Protocols**: Proprietary wireless mouse dongles vary widely by vendor; currently MCHOSE 2.4 GHz, Logitech HID++ 2.0, Bluetooth/BLE, standard HID battery page, and major gamepads are implemented.
@@ -155,8 +157,9 @@ Run the zero-dependency unit test suite (covers shared IPC memory-mapped snapsho
 
 ## Roadmap
 
-- [ ] English / bilingual UI localization (`en-US` & `zh-CN`)
-- [ ] Additional GPU/CPU telemetry providers (AMD ADL / Intel GPU / non-Ryzen-Master fallback)
+- [x] English / bilingual UI localization (`en-US` & `zh-CN`) in `ControlCenter`
+- [x] Additional GPU/CPU telemetry providers (AMD ADL / Intel & WDDM GPU / non-Ryzen-Master CPU fallback)
+- [ ] Extend `en-US` localization to standalone worker popovers (`PowerModeSwitcher`, `MiniScreen`, `BatteryHub`)
 - [ ] Expanded HID battery protocol definitions for more 2.4 GHz wireless peripherals
 - [x] Automated unit tests in GitHub Actions CI (`.\run-tests.ps1`)
 - [ ] Optional MSI / Winget packaging once user adoption grows

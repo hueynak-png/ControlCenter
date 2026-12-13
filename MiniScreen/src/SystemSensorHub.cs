@@ -55,6 +55,8 @@ namespace MiniScreen
 
         private readonly AmdRyzenSensor _amd;
         private readonly NvidiaNvmlSensor _nvml;
+        private readonly AmdAdlGpuSensor _amdGpu;
+        private readonly GenericHardwareSensor _generic;
         private readonly RtssFpsSensor _rtss;
         private readonly EtwFpsSensor _etw;
         private readonly PingSensor _ping;
@@ -81,8 +83,8 @@ namespace MiniScreen
         private int _fpsExitStreak;
         private bool _fpsGameActive;
 
-        public bool CpuSensorAvailable { get { return _amd.IsAvailable; } }
-        public bool GpuSensorAvailable { get { return _nvml.IsAvailable; } }
+        public bool CpuSensorAvailable { get { return _amd.IsAvailable || _generic != null; } }
+        public bool GpuSensorAvailable { get { return _nvml.IsAvailable || _amdGpu.IsAvailable || _generic.HasGenericGpuInfo; } }
         public uint EtwTargetPid { get { return _etw.CurrentTargetPid; } }
 
         public void SetFrameDeltaCallback(Action<uint, double> callback)
@@ -99,6 +101,8 @@ namespace MiniScreen
         {
             _amd = new AmdRyzenSensor();
             _nvml = new NvidiaNvmlSensor();
+            _amdGpu = new AmdAdlGpuSensor();
+            _generic = new GenericHardwareSensor();
             _rtss = new RtssFpsSensor();
             _etw = new EtwFpsSensor();
             if (extraIgnored != null)
@@ -187,8 +191,18 @@ namespace MiniScreen
                     snap.CpuClockGHz = clock;
                 }
             }
+            else
+            {
+                _generic.SampleCpuFallback(snap);
+            }
 
-            _nvml.Sample(snap);
+            if (!_nvml.Sample(snap))
+            {
+                if (!_amdGpu.Sample(snap))
+                {
+                    _generic.SampleGpuFallback(snap);
+                }
+            }
             SampleMemory(snap);
             SampleNetwork(snap);
             _ping.Sample(snap);
@@ -431,6 +445,8 @@ namespace MiniScreen
         {
             _amd.Dispose();
             _nvml.Dispose();
+            _amdGpu.Dispose();
+            _generic.Dispose();
             _rtss.Dispose();
             _etw.Dispose();
             _ping.Dispose();

@@ -522,7 +522,7 @@ namespace ControlCenter
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             StackPanel left = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            TextBlock title = CreateText("控制中心", 14.5, FontWeights.SemiBold, _palette.TextPrimary);
+            TextBlock title = CreateText(UiLocalizer.T("控制中心", "ControlCenter"), 14.5, FontWeights.SemiBold, _palette.TextPrimary);
             title.VerticalAlignment = VerticalAlignment.Center;
             left.Children.Add(title);
 
@@ -536,7 +536,7 @@ namespace ControlCenter
             };
             left.Children.Add(_hdrStatusDot);
 
-            _hdrStatusText = CreateText("同步中", 11, FontWeights.Normal, _palette.TextSecondary);
+            _hdrStatusText = CreateText(UiLocalizer.T("同步中", "Syncing"), 11, FontWeights.Normal, _palette.TextSecondary);
             _hdrStatusText.VerticalAlignment = VerticalAlignment.Center;
             left.Children.Add(_hdrStatusText);
 
@@ -545,14 +545,14 @@ namespace ControlCenter
 
             StackPanel actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
 
-            Border btnSleep = AppleControls.CreateGhostIconButton("sleep-screen", "立即熄屏", _palette, delegate()
+            Border btnSleep = AppleControls.CreateGhostIconButton("sleep-screen", UiLocalizer.T("立即熄屏", "Turn Off Display"), _palette, delegate()
             {
                 HidePopover();
                 _controller.Bridge.TurnOffScreen();
             }, 28, 15);
             actions.Children.Add(btnSleep);
 
-            Border btnServices = AppleControls.CreateGhostIconButton("layers", "后台服务状态", _palette, delegate()
+            Border btnServices = AppleControls.CreateGhostIconButton("layers", UiLocalizer.T("后台服务状态", "Background Services"), _palette, delegate()
             {
                 _currentView = ViewKind.Services;
                 RebuildUI();
@@ -560,7 +560,7 @@ namespace ControlCenter
             btnServices.Margin = new Thickness(3, 0, 0, 0);
             actions.Children.Add(btnServices);
 
-            Border btnSettings = AppleControls.CreateGhostIconButton("sliders", "偏好设置", _palette, delegate()
+            Border btnSettings = AppleControls.CreateGhostIconButton("sliders", UiLocalizer.T("偏好设置", "Preferences"), _palette, delegate()
             {
                 _currentView = ViewKind.Settings;
                 RebuildUI();
@@ -598,9 +598,9 @@ namespace ControlCenter
             pwrHeader.Children.Add(_pwrBadge);
 
             StackPanel pwrText = new StackPanel { Margin = new Thickness(9, 0, 2, 0), VerticalAlignment = VerticalAlignment.Center };
-            _pwrTitle = CreateText("电源模式", 12.5, FontWeights.SemiBold, _palette.TextPrimary);
+            _pwrTitle = CreateText(UiLocalizer.T("电源模式", "Power Mode"), 12.5, FontWeights.SemiBold, _palette.TextPrimary);
             _pwrTitle.TextTrimming = TextTrimming.CharacterEllipsis;
-            _pwrSub = CreateText("等待连接", 10.5, FontWeights.Normal, _palette.TextSecondary);
+            _pwrSub = CreateText(UiLocalizer.T("等待连接", "Connecting..."), 10.5, FontWeights.Normal, _palette.TextSecondary);
             _pwrSub.TextTrimming = TextTrimming.CharacterEllipsis;
             _pwrSub.Margin = new Thickness(0, 1, 0, 0);
             pwrText.Children.Add(_pwrTitle);
@@ -608,7 +608,7 @@ namespace ControlCenter
             Grid.SetColumn(pwrText, 1);
             pwrHeader.Children.Add(pwrText);
 
-            Border pwrDetailBtn = AppleControls.CreateGhostIconButton("chevron-right", "打开电源模式详细面板", _palette, delegate()
+            Border pwrDetailBtn = AppleControls.CreateGhostIconButton("chevron-right", UiLocalizer.T("打开电源模式详细面板", "Open PowerModeSwitcher"), _palette, delegate()
             {
                 HidePopover();
                 _controller.Bridge.OpenServicePopover("PowerModeSwitcher");
@@ -646,8 +646,8 @@ namespace ControlCenter
             audioInner.Children.Add(_audioTileBadge);
 
             StackPanel audioTxt = new StackPanel { Margin = new Thickness(9, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center };
-            audioTxt.Children.Add(CreateText("音频输出", 12, FontWeights.SemiBold, _palette.TextPrimary));
-            _audioTileSub = CreateText("读取中...", 10.5, FontWeights.Normal, _palette.TextSecondary);
+            audioTxt.Children.Add(CreateText(UiLocalizer.T("音频输出", "Audio Output"), 12, FontWeights.SemiBold, _palette.TextPrimary));
+            _audioTileSub = CreateText(UiLocalizer.T("读取中...", "Loading..."), 10.5, FontWeights.Normal, _palette.TextSecondary);
             _audioTileSub.TextTrimming = TextTrimming.CharacterEllipsis;
             _audioTileSub.Margin = new Thickness(0, 1, 0, 0);
             audioTxt.Children.Add(_audioTileSub);
@@ -681,8 +681,8 @@ namespace ControlCenter
             micInner.Children.Add(_micTileBadge);
 
             StackPanel micTxt = new StackPanel { Margin = new Thickness(9, 0, 2, 0), VerticalAlignment = VerticalAlignment.Center };
-            _micTileTitle = CreateText("一键闭麦", 12, FontWeights.SemiBold, _palette.TextPrimary);
-            _micTileSub = CreateText("收音正常", 10.5, FontWeights.Normal, _palette.TextSecondary);
+            _micTileTitle = CreateText(UiLocalizer.T("一键闭麦", "Mic Mute"), 12, FontWeights.SemiBold, _palette.TextPrimary);
+            _micTileSub = CreateText(UiLocalizer.T("收音正常", "Mic Active"), 10.5, FontWeights.Normal, _palette.TextSecondary);
             _micTileSub.TextTrimming = TextTrimming.CharacterEllipsis;
             _micTileSub.Margin = new Thickness(0, 1, 0, 0);
             micTxt.Children.Add(_micTileTitle);
@@ -725,7 +725,7 @@ namespace ControlCenter
             hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            TextBlock title = CreateText("亮度与音量", 11, FontWeights.SemiBold, _palette.TextPrimary);
+            TextBlock title = CreateText(UiLocalizer.T("亮度与音量", "Display & Sound"), 11, FontWeights.SemiBold, _palette.TextPrimary);
             title.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(title, 0);
             hdr.Children.Add(title);
@@ -738,7 +738,7 @@ namespace ControlCenter
             Grid.SetColumn(_slidersFoldSummary, 1);
             hdr.Children.Add(_slidersFoldSummary);
 
-            _slidersFoldToggle = CreateText(cfg.SlidersCollapsed ? "展开 ▾" : "收起 ▴", 10, FontWeights.Normal, _palette.TextSecondary);
+            _slidersFoldToggle = CreateText(cfg.SlidersCollapsed ? UiLocalizer.T("展开 ▾", "Expand ▾") : UiLocalizer.T("收起 ▴", "Collapse ▴"), 10, FontWeights.Normal, _palette.TextSecondary);
             _slidersFoldToggle.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(_slidersFoldToggle, 2);
             hdr.Children.Add(_slidersFoldToggle);
@@ -758,7 +758,7 @@ namespace ControlCenter
                 }
                 if (_slidersFoldToggle != null)
                 {
-                    _slidersFoldToggle.Text = cfg.SlidersCollapsed ? "展开 ▾" : "收起 ▴";
+                    _slidersFoldToggle.Text = cfg.SlidersCollapsed ? UiLocalizer.T("展开 ▾", "Expand ▾") : UiLocalizer.T("收起 ▴", "Collapse ▴");
                 }
                 UpdateSlidersCollapsedSummary();
             };
@@ -805,7 +805,7 @@ namespace ControlCenter
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
 
-            _dispLabel = CreateText("主屏", 10.5, FontWeights.SemiBold, _palette.TextSecondary);
+            _dispLabel = CreateText(UiLocalizer.T("主屏", "Main"), 10.5, FontWeights.SemiBold, _palette.TextSecondary);
             _dispLabel.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(_dispLabel, 0);
             row.Children.Add(_dispLabel);
@@ -860,7 +860,7 @@ namespace ControlCenter
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
 
-            _miniLabel = CreateText("副屏", 10.5, FontWeights.SemiBold, _palette.TextSecondary);
+            _miniLabel = CreateText(UiLocalizer.T("副屏", "LCD"), 10.5, FontWeights.SemiBold, _palette.TextSecondary);
             _miniLabel.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(_miniLabel, 0);
             row.Children.Add(_miniLabel);
@@ -891,14 +891,14 @@ namespace ControlCenter
 
             StackPanel miniBtns = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(5, 0, 0, 0) };
 
-            _miniThemeBtnText = CreateText("仪表", 9.5, FontWeights.SemiBold, _palette.TextSecondary);
+            _miniThemeBtnText = CreateText(UiLocalizer.T("仪表", "Dash"), 9.5, FontWeights.SemiBold, _palette.TextSecondary);
             _miniThemeBtn = new Border();
             _miniThemeBtn.CornerRadius = new CornerRadius(6);
             _miniThemeBtn.Padding = new Thickness(5.5, 2, 5.5, 2);
             _miniThemeBtn.Margin = new Thickness(0, 0, 4, 0);
             _miniThemeBtn.Background = _palette.SegmentTrack;
             _miniThemeBtn.Cursor = Cursors.Hand;
-            _miniThemeBtn.ToolTip = "点击轮切副屏主题（仪表 / 游戏 / 时钟）";
+            _miniThemeBtn.ToolTip = UiLocalizer.T("点击轮切副屏主题（仪表 / 游戏 / 时钟）", "Cycle MiniScreen theme (Dash / Game / Clock)");
             _miniThemeBtn.Child = _miniThemeBtnText;
             _miniThemeBtn.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
             {
@@ -912,7 +912,7 @@ namespace ControlCenter
             _miniPowerBtn.Height = 20;
             _miniPowerBtn.CornerRadius = new CornerRadius(10);
             _miniPowerBtn.Cursor = Cursors.Hand;
-            _miniPowerBtn.ToolTip = "开关副屏背光";
+            _miniPowerBtn.ToolTip = UiLocalizer.T("开关副屏背光", "Toggle MiniScreen Backlight");
             _miniPowerBtn.Background = _palette.SegmentTrack;
             _miniPowerBtn.Child = VectorIcons.Create("screen-power", _palette.AccentCyan, 11, 1.85);
             _miniPowerBtn.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
@@ -944,7 +944,7 @@ namespace ControlCenter
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
 
-            TextBlock volLbl = CreateText("音量", 10.5, FontWeights.SemiBold, _palette.TextSecondary);
+            TextBlock volLbl = CreateText(UiLocalizer.T("音量", "Vol"), 10.5, FontWeights.SemiBold, _palette.TextSecondary);
             volLbl.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(volLbl, 0);
             row.Children.Add(volLbl);
@@ -998,15 +998,15 @@ namespace ControlCenter
             ControlCenterConfig cfg = _controller.Config;
             if (cfg.ShowMainMonitorSlider && _lastPrimaryDispPct >= 0)
             {
-                parts.Add("主屏 " + _lastPrimaryDispPct.ToString() + "%");
+                parts.Add(UiLocalizer.T("主屏 ", "Main ") + _lastPrimaryDispPct.ToString() + "%");
             }
             if (cfg.ShowMiniScreenSlider && _lastMiniPct >= 0)
             {
-                parts.Add("副屏 " + (_currentMiniPowerOn ? (_lastMiniPct.ToString() + "%") : "熄屏"));
+                parts.Add(UiLocalizer.T("副屏 ", "LCD ") + (_currentMiniPowerOn ? (_lastMiniPct.ToString() + "%") : UiLocalizer.T("熄屏", "Off")));
             }
             if (cfg.ShowVolumeSlider && _lastVolPct >= 0)
             {
-                parts.Add(_lastVolMuted ? "静音" : ("音量 " + _lastVolPct.ToString() + "%"));
+                parts.Add(_lastVolMuted ? UiLocalizer.T("静音", "Muted") : (UiLocalizer.T("音量 ", "Vol ") + _lastVolPct.ToString() + "%"));
             }
             _slidersFoldSummary.Text = parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "";
         }
@@ -1021,7 +1021,7 @@ namespace ControlCenter
             hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             StackPanel left = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            left.Children.Add(CreateText("外设电量", 11.5, FontWeights.SemiBold, _palette.TextPrimary));
+            left.Children.Add(CreateText(UiLocalizer.T("外设电量", "Peripheral Battery"), 11.5, FontWeights.SemiBold, _palette.TextPrimary));
             _batSummaryText = CreateText("", 10.5, FontWeights.Normal, _palette.TextSecondary);
             _batSummaryText.Margin = new Thickness(7, 1, 0, 0);
             left.Children.Add(_batSummaryText);
@@ -1029,12 +1029,12 @@ namespace ControlCenter
             hdr.Children.Add(left);
 
             StackPanel right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            right.Children.Add(AppleControls.CreateGhostIconButton("refresh", "刷新外设电量", _palette, delegate()
+            right.Children.Add(AppleControls.CreateGhostIconButton("refresh", UiLocalizer.T("刷新外设电量", "Refresh Batteries"), _palette, delegate()
             {
                 _controller.Bridge.RefreshBatteryHub();
             }, 22, 12));
 
-            Border openBat = AppleControls.CreateGhostIconButton("chevron-right", "打开外设电量详细面板", _palette, delegate()
+            Border openBat = AppleControls.CreateGhostIconButton("chevron-right", UiLocalizer.T("打开外设电量详细面板", "Open BatteryHub"), _palette, delegate()
             {
                 HidePopover();
                 _controller.Bridge.OpenServicePopover("BatteryHub");
@@ -1064,7 +1064,7 @@ namespace ControlCenter
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             StackPanel topLeft = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            _hwTopLeft = CreateText("实时硬件", 11.5, FontWeights.SemiBold, _palette.TextPrimary);
+            _hwTopLeft = CreateText(UiLocalizer.T("实时硬件", "Live Telemetry"), 11.5, FontWeights.SemiBold, _palette.TextPrimary);
             _hwTopLeft.VerticalAlignment = VerticalAlignment.Center;
             topLeft.Children.Add(_hwTopLeft);
 
@@ -1090,7 +1090,7 @@ namespace ControlCenter
             _hwAnomalyBadge.Margin = new Thickness(0, 0, 6, 0);
             _hwAnomalyBadge.Background = _palette.InactiveBadgeBackground(Color.FromRgb(255, 159, 10));
             _hwAnomalyBadge.Cursor = Cursors.Hand;
-            _hwAnomalyBadge.ToolTip = "点击打开异常诊断日志";
+            _hwAnomalyBadge.ToolTip = UiLocalizer.T("点击打开异常诊断日志", "Open Anomaly Diagnostic Log");
             _hwAnomalyBadge.Visibility = Visibility.Collapsed;
             _hwAnomalyBadge.Child = _hwAnomalyText;
             _hwAnomalyBadge.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
@@ -1100,7 +1100,7 @@ namespace ControlCenter
             };
             topRight.Children.Add(_hwAnomalyBadge);
 
-            TextBlock detailHint = CreateText("副屏详情", 10, FontWeights.Normal, _palette.TextSecondary);
+            TextBlock detailHint = CreateText(UiLocalizer.T("副屏详情", "MiniScreen"), 10, FontWeights.Normal, _palette.TextSecondary);
             detailHint.VerticalAlignment = VerticalAlignment.Center;
             detailHint.Margin = new Thickness(0, 0, 3, 0);
             topRight.Children.Add(detailHint);
@@ -1138,7 +1138,7 @@ namespace ControlCenter
             statsGrid.Children.Add(ramBox);
 
             TextBlock netTitleUnused;
-            Border netBox = CreateRichHwTile("网络与延迟", out netTitleUnused, out _hwNetVal, out _hwNetSub);
+            Border netBox = CreateRichHwTile(UiLocalizer.T("网络与延迟", "Network & Ping"), out netTitleUnused, out _hwNetVal, out _hwNetSub);
             Grid.SetRow(netBox, 2);
             Grid.SetColumn(netBox, 2);
             statsGrid.Children.Add(netBox);
@@ -1149,13 +1149,13 @@ namespace ControlCenter
             sessGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             sessGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            _hwSessionText = CreateText("帧率会话 · 退游自动记录 (7天/30条)", 10, FontWeights.Normal, _palette.TextSecondary);
+            _hwSessionText = CreateText(UiLocalizer.T("帧率会话 · 退游自动记录 (7天/30条)", "FPS Sessions · Auto-logged (7d / 30 max)"), 10, FontWeights.Normal, _palette.TextSecondary);
             _hwSessionText.TextTrimming = TextTrimming.CharacterEllipsis;
             _hwSessionText.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(_hwSessionText, 0);
             sessGrid.Children.Add(_hwSessionText);
 
-            TextBlock sessLink = CreateText("记录 ›", 10, FontWeights.SemiBold, _palette.AccentBlue);
+            TextBlock sessLink = CreateText(UiLocalizer.T("记录 ›", "History ›"), 10, FontWeights.SemiBold, _palette.AccentBlue);
             sessLink.Margin = new Thickness(6, 0, 0, 0);
             sessLink.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(sessLink, 1);
@@ -1167,7 +1167,7 @@ namespace ControlCenter
             _hwSessionRow.CornerRadius = new CornerRadius(8);
             _hwSessionRow.Background = _palette.SegmentTrack;
             _hwSessionRow.Cursor = Cursors.Hand;
-            _hwSessionRow.ToolTip = "点击查看最近 7 天游戏帧率历史记录（最多 30 条）";
+            _hwSessionRow.ToolTip = UiLocalizer.T("点击查看最近 7 天游戏帧率历史记录（最多 30 条）", "View recent 7-day game FPS session history (up to 30)");
             _hwSessionRow.Child = sessGrid;
             _hwSessionRow.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
             {
@@ -1222,7 +1222,7 @@ namespace ControlCenter
             Grid top = new Grid();
             top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            top.Children.Add(CreateText("内存 RAM", 9.5, FontWeights.SemiBold, _palette.TextTertiary));
+            top.Children.Add(CreateText(UiLocalizer.T("内存 RAM", "RAM"), 9.5, FontWeights.SemiBold, _palette.TextTertiary));
             _hwRamSub = CreateText("--", 9.5, FontWeights.SemiBold, _palette.TextSecondary);
             Grid.SetColumn(_hwRamSub, 1);
             top.Children.Add(_hwRamSub);
@@ -1286,19 +1286,21 @@ namespace ControlCenter
             if (audio.MicMuted && audio.ActiveMicCount > 0)
             {
                 _hdrStatusDot.Fill = _palette.AccentRed;
-                _hdrStatusText.Text = "闭麦中 · " + online.ToString() + "/3 在线";
+                _hdrStatusText.Text = UiLocalizer.T("闭麦中 · ", "Mic Muted · ") + online.ToString() + UiLocalizer.T("/3 在线", "/3 online");
                 _hdrStatusText.Foreground = _palette.AccentRed;
             }
             else if (tel.BatteryConnected && tel.Battery != null && tel.Battery.AnyLowAlert)
             {
                 _hdrStatusDot.Fill = _palette.AccentAmber;
-                _hdrStatusText.Text = "外设低电量 · " + online.ToString() + "/3 在线";
+                _hdrStatusText.Text = UiLocalizer.T("外设低电量 · ", "Low Battery · ") + online.ToString() + UiLocalizer.T("/3 在线", "/3 online");
                 _hdrStatusText.Foreground = _palette.AccentAmber;
             }
             else
             {
                 _hdrStatusDot.Fill = online == 3 ? _palette.AccentGreen : (online > 0 ? _palette.AccentBlue : _palette.TextTertiary);
-                _hdrStatusText.Text = online == 3 ? "3 项服务就绪" : (online.ToString() + "/3 服务在线");
+                _hdrStatusText.Text = online == 3
+                    ? UiLocalizer.T("3 项服务就绪", "All 3 ready")
+                    : (online.ToString() + UiLocalizer.T("/3 服务在线", "/3 online"));
                 _hdrStatusText.Foreground = _palette.TextSecondary;
             }
         }
@@ -1309,8 +1311,8 @@ namespace ControlCenter
 
             if (!tel.PowerConnected || tel.Power == null)
             {
-                _pwrTitle.Text = "电源服务未运行";
-                _pwrSub.Text = "点击下方启动";
+                _pwrTitle.Text = UiLocalizer.T("电源服务未运行", "Power Mode");
+                _pwrSub.Text = UiLocalizer.T("点击下方启动", "Service off");
                 UpdateCircleBadge(_pwrBadge, "bolt", Color.FromRgb(142, 142, 147), false, 15);
 
                 if (_lastPowerModesSig != "OFFLINE")
@@ -1318,7 +1320,7 @@ namespace ControlCenter
                     _lastPowerModesSig = "OFFLINE";
                     _powerModeBtns.Clear();
                     _pwrModeBarHost.Children.Clear();
-                    _pwrModeBarHost.Children.Add(CreateCompactActionPill("启动电源服务", _palette.AccentBlue, delegate()
+                    _pwrModeBarHost.Children.Add(CreateCompactActionPill(UiLocalizer.T("启动电源服务", "Start Service"), _palette.AccentBlue, delegate()
                     {
                         _controller.Bridge.StartServiceAsync("PowerModeSwitcher");
                     }));
@@ -1343,7 +1345,9 @@ namespace ControlCenter
 
             Color accent = ParseHexColor(p.ActiveModeColorHex, Color.FromRgb(48, 209, 88));
             string activeIcon = "home";
-            string activeName = !string.IsNullOrEmpty(p.ActiveModeName) ? p.ActiveModeName : "电源模式";
+            string activeName = !string.IsNullOrEmpty(p.ActiveModeName)
+                ? UiLocalizer.TranslateModeName(p.ActiveModeName, effectiveId)
+                : UiLocalizer.T("电源模式", "Power Mode");
 
             if (p.Modes != null)
             {
@@ -1353,7 +1357,7 @@ namespace ControlCenter
                     {
                         accent = ParseHexColor(p.Modes[i].ColorHex, accent);
                         activeIcon = !string.IsNullOrEmpty(p.Modes[i].IconKey) ? p.Modes[i].IconKey : activeIcon;
-                        activeName = p.Modes[i].Name;
+                        activeName = UiLocalizer.TranslateModeName(p.Modes[i].Name, p.Modes[i].Id);
                         break;
                     }
                 }
@@ -1372,7 +1376,7 @@ namespace ControlCenter
             }
             else
             {
-                _pwrSub.Text = !string.IsNullOrEmpty(p.SchemeName) ? p.SchemeName : "平衡";
+                _pwrSub.Text = !string.IsNullOrEmpty(p.SchemeName) ? UiLocalizer.TranslateModeSubtitle(p.SchemeName) : UiLocalizer.T("平衡", "Balanced");
                 _pwrSub.Foreground = _palette.TextSecondary;
             }
             UpdateCircleBadge(_pwrBadge, activeIcon, accent, true, 15);
@@ -1406,7 +1410,9 @@ namespace ControlCenter
                         pill.CornerRadius = new CornerRadius(7);
                         pill.Padding = new Thickness(2, 5, 2, 5);
                         pill.Cursor = Cursors.Hand;
-                        pill.ToolTip = m.Name + (string.IsNullOrEmpty(m.Subtitle) ? "" : (" · " + m.Subtitle));
+                        string dispName = UiLocalizer.TranslateModeName(m.Name, m.Id);
+                        string dispSub = UiLocalizer.TranslateModeSubtitle(m.Subtitle);
+                        pill.ToolTip = dispName + (string.IsNullOrEmpty(dispSub) ? "" : (" · " + dispSub));
 
                         TextBlock tb = CreateText(ShortPowerLabel(m.Name), 11, FontWeights.Normal, _palette.TextSecondary);
                         tb.HorizontalAlignment = HorizontalAlignment.Center;
@@ -1481,9 +1487,9 @@ namespace ControlCenter
                     _micTileCard.Background = _palette.CardBackground;
                     _micTileCard.BorderBrush = _palette.CardBorder;
                     UpdateCircleBadge(_micTileBadge, "mic-off", Color.FromRgb(142, 142, 147), false, 14);
-                    _micTileTitle.Text = "麦克风";
+                    _micTileTitle.Text = UiLocalizer.T("麦克风", "Microphone");
                     _micTileTitle.Foreground = _palette.TextSecondary;
-                    _micTileSub.Text = "未检测到设备";
+                    _micTileSub.Text = UiLocalizer.T("未检测到设备", "No device");
                     _micTileSub.Foreground = _palette.TextTertiary;
                 }
                 else if (audio.MicMuted)
@@ -1491,9 +1497,9 @@ namespace ControlCenter
                     _micTileCard.Background = _palette.ActiveTileBackground(red);
                     _micTileCard.BorderBrush = _palette.ActiveTileBorder(red);
                     UpdateCircleBadge(_micTileBadge, "mic-off", red, true, 14);
-                    _micTileTitle.Text = "已闭麦";
+                    _micTileTitle.Text = UiLocalizer.T("已闭麦", "Mic Muted");
                     _micTileTitle.Foreground = _palette.AccentRed;
-                    _micTileSub.Text = string.Format("全部 {0} 台已静音", audio.ActiveMicCount);
+                    _micTileSub.Text = string.Format(UiLocalizer.T("全部 {0} 台已静音", "All {0} muted"), audio.ActiveMicCount);
                     _micTileSub.Foreground = _palette.TextPrimary;
                 }
                 else
@@ -1501,11 +1507,11 @@ namespace ControlCenter
                     _micTileCard.Background = _palette.CardBackground;
                     _micTileCard.BorderBrush = _palette.CardBorder;
                     UpdateCircleBadge(_micTileBadge, "mic", green, false, 14);
-                    _micTileTitle.Text = "一键闭麦";
+                    _micTileTitle.Text = UiLocalizer.T("一键闭麦", "Mic Mute");
                     _micTileTitle.Foreground = _palette.TextPrimary;
                     _micTileSub.Text = audio.MutedMicCount > 0
-                        ? string.Format("{0}/{1} 静音中", audio.MutedMicCount, audio.ActiveMicCount)
-                        : string.Format("收音中 · {0} 台", audio.ActiveMicCount);
+                        ? string.Format(UiLocalizer.T("{0}/{1} 静音中", "{0}/{1} muted"), audio.MutedMicCount, audio.ActiveMicCount)
+                        : string.Format(UiLocalizer.T("收音中 · {0} 台", "Active · {0}"), audio.ActiveMicCount);
                     _micTileSub.Foreground = _palette.TextSecondary;
                 }
             }
@@ -1514,7 +1520,7 @@ namespace ControlCenter
             _lastVolMuted = audio.MasterMuted;
             if (_volRowHost != null)
             {
-                _volRowHost.ToolTip = "系统音量 · " + audio.DefaultOutputName + "（点击左侧喇叭图标可静音）";
+                _volRowHost.ToolTip = UiLocalizer.T("系统音量 · ", "Volume · ") + audio.DefaultOutputName + UiLocalizer.T("（点击左侧喇叭图标可静音）", " (click speaker icon to mute)");
             }
             if (_volSlider != null && _volValText != null)
             {
@@ -1525,7 +1531,7 @@ namespace ControlCenter
 
                 if (!_volSlider.IsDragging)
                 {
-                    _volValText.Text = audio.MasterMuted ? "静音" : (audio.MasterVolumePct.ToString() + "%");
+                    _volValText.Text = audio.MasterMuted ? UiLocalizer.T("静音", "Mute") : (audio.MasterVolumePct.ToString() + "%");
                     _volValText.Foreground = audio.MasterMuted ? _palette.AccentRed : _palette.TextSecondary;
                 }
             }
@@ -1548,9 +1554,9 @@ namespace ControlCenter
             if (controllable.Count == 0)
             {
                 _lastPrimaryDispPct = -1;
-                _dispLabel.Text = "主屏";
-                _dispValText.Text = "无";
-                if (_dispRowHost != null) _dispRowHost.ToolTip = "未检测到 DDC/CI 亮度支持（点击可重新探测）";
+                _dispLabel.Text = UiLocalizer.T("主屏", "Main");
+                _dispValText.Text = UiLocalizer.T("无", "N/A");
+                if (_dispRowHost != null) _dispRowHost.ToolTip = UiLocalizer.T("未检测到 DDC/CI 亮度支持（点击可重新探测）", "No DDC/CI display detected");
                 _dispSlider.SetEnabledState(false);
                 _dispMultiHost.Children.Clear();
                 _lastMonitorsSig = "NONE";
@@ -1561,12 +1567,12 @@ namespace ControlCenter
             DisplayBrightnessItem primary = controllable[0];
             _lastPrimaryDispPct = primary.CurrentPct;
             _dispSlider.SetEnabledState(true);
-            _dispLabel.Text = "主屏";
+            _dispLabel.Text = UiLocalizer.T("主屏", "Main");
             if (_dispRowHost != null)
             {
                 _dispRowHost.ToolTip = controllable.Count == 1
-                    ? ("主显示器 · " + primary.Name)
-                    : string.Format("同步调节 {0} 台显示器（主屏: {1}）", controllable.Count, primary.Name);
+                    ? (UiLocalizer.T("主显示器 · ", "Main Display · ") + primary.Name)
+                    : string.Format(UiLocalizer.T("同步调节 {0} 台显示器（主屏: {1}）", "Syncing {0} displays (Main: {1})"), controllable.Count, primary.Name);
             }
 
             if (!_dispSlider.IsDragging)
@@ -1586,7 +1592,9 @@ namespace ControlCenter
                 _dispMultiHost.Children.Clear();
                 if (controllable.Count > 1)
                 {
-                    TextBlock toggle = CreateText(_expandMultiMonitors ? "收起分屏调节 ▴" : "展开分屏单独调节 ▾", 10, FontWeights.Normal, _palette.AccentBlue);
+                    TextBlock toggle = CreateText(
+                        _expandMultiMonitors ? UiLocalizer.T("收起分屏调节 ▴", "Hide per-display ▴") : UiLocalizer.T("展开分屏单独调节 ▾", "Per-display sliders ▾"),
+                        10, FontWeights.Normal, _palette.AccentBlue);
                     toggle.Margin = new Thickness(36, 4, 0, 0);
                     toggle.Cursor = Cursors.Hand;
                     toggle.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
@@ -1609,7 +1617,7 @@ namespace ControlCenter
                             subRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                             subRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
 
-                            TextBlock mn = CreateText("屏" + (i + 1).ToString(), 10, FontWeights.Normal, _palette.TextTertiary);
+                            TextBlock mn = CreateText(UiLocalizer.T("屏", "D") + (i + 1).ToString(), 10, FontWeights.Normal, _palette.TextTertiary);
                             mn.VerticalAlignment = VerticalAlignment.Center;
                             mn.ToolTip = mon.Name;
                             TextBlock mv = CreateText(mon.CurrentPct.ToString() + "%", 10, FontWeights.SemiBold, _palette.TextSecondary);
@@ -1653,14 +1661,14 @@ namespace ControlCenter
             if (!tel.MiniScreenConnected || tel.MiniScreen == null)
             {
                 _lastMiniPct = -1;
-                _miniLabel.Text = "副屏";
+                _miniLabel.Text = UiLocalizer.T("副屏", "LCD");
                 _miniLabel.Foreground = _palette.AccentBlue;
                 _miniLabel.Cursor = Cursors.Hand;
-                _miniLabel.ToolTip = "MiniScreen 未运行，点击启动";
+                _miniLabel.ToolTip = UiLocalizer.T("MiniScreen 未运行，点击启动", "MiniScreen offline — click to start");
                 _miniLabel.MouseLeftButtonUp -= StartMiniScreenClick;
                 _miniLabel.MouseLeftButtonUp += StartMiniScreenClick;
 
-                _miniValText.Text = "离线";
+                _miniValText.Text = UiLocalizer.T("离线", "Off");
                 _miniSlider.SetEnabledState(false);
                 if (_miniThemeBtn != null) _miniThemeBtn.Visibility = Visibility.Collapsed;
                 UpdateMiniPowerBtnVisual(false, false);
@@ -1679,8 +1687,10 @@ namespace ControlCenter
 
             if (_miniRowHost != null)
             {
-                string st = !m.LcdConnected ? "未连接" : (m.ScreenOn ? ("已连接 " + m.ActivePort) : ("已熄屏 " + m.ActivePort));
-                _miniRowHost.ToolTip = "桌面副屏 · " + st;
+                string st = !m.LcdConnected
+                    ? UiLocalizer.T("未连接", "Disconnected")
+                    : (m.ScreenOn ? (UiLocalizer.T("已连接 ", "Connected ") + m.ActivePort) : (UiLocalizer.T("已熄屏 ", "Backlight off ") + m.ActivePort));
+                _miniRowHost.ToolTip = UiLocalizer.T("桌面副屏 · ", "MiniScreen · ") + st;
             }
 
             if (_miniThemeBtn != null && _miniThemeBtnText != null)
@@ -1695,7 +1705,9 @@ namespace ControlCenter
             if (!_miniSlider.IsDragging)
             {
                 _miniSlider.SetExternalValue(m.Brightness);
-                _miniValText.Text = !m.LcdConnected ? "断开" : (m.ScreenOn ? (m.Brightness.ToString() + "%") : "熄屏");
+                _miniValText.Text = !m.LcdConnected
+                    ? UiLocalizer.T("断开", "N/A")
+                    : (m.ScreenOn ? (m.Brightness.ToString() + "%") : UiLocalizer.T("熄屏", "Off"));
             }
             UpdateSlidersCollapsedSummary();
         }
@@ -1744,19 +1756,19 @@ namespace ControlCenter
 
             if (!tel.BatteryConnected || tel.Battery == null)
             {
-                _batSummaryText.Text = "服务未运行";
+                _batSummaryText.Text = UiLocalizer.T("服务未运行", "Offline");
                 if (_lastBatterySig != "OFFLINE")
                 {
                     _lastBatterySig = "OFFLINE";
                     Grid row = new Grid();
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                    TextBlock msg = CreateText("BatteryHub 未运行，无法获取无线外设电量", 11, FontWeights.Normal, _palette.TextSecondary);
+                    TextBlock msg = CreateText(UiLocalizer.T("BatteryHub 未运行，无法获取无线外设电量", "BatteryHub is not running"), 11, FontWeights.Normal, _palette.TextSecondary);
                     msg.VerticalAlignment = VerticalAlignment.Center;
                     Grid.SetColumn(msg, 0);
                     row.Children.Add(msg);
 
-                    Border btn = CreateCompactActionPill("启动服务", _palette.AccentGreen, delegate()
+                    Border btn = CreateCompactActionPill(UiLocalizer.T("启动服务", "Start"), _palette.AccentGreen, delegate()
                     {
                         _controller.Bridge.StartServiceAsync("BatteryHub");
                     });
@@ -1772,20 +1784,21 @@ namespace ControlCenter
 
             if (devs.Count == 0)
             {
-                _batSummaryText.Text = "0 台外设";
+                _batSummaryText.Text = UiLocalizer.T("0 台外设", "0 devices");
                 if (_lastBatterySig != "EMPTY")
                 {
                     _lastBatterySig = "EMPTY";
-                    TextBlock empty = CreateText("未检测到无线外设（点击右上角刷新可重新扫描）", 11, FontWeights.Normal, _palette.TextSecondary);
+                    TextBlock empty = CreateText(UiLocalizer.T("未检测到无线外设（点击右上角刷新可重新扫描）", "No wireless peripherals detected (click refresh)"), 11, FontWeights.Normal, _palette.TextSecondary);
                     empty.Margin = new Thickness(1, 2, 0, 2);
                     _batBodyHost.Content = empty;
                 }
                 return;
             }
 
+            string devUnit = devs.Count == 1 ? "device" : "devices";
             _batSummaryText.Text = b.LowestPercent >= 0
-                ? string.Format("{0} 台 · 最低 {1}%", devs.Count, b.LowestPercent)
-                : string.Format("{0} 台 · 休眠中", devs.Count);
+                ? string.Format(UiLocalizer.T("{0} 台 · 最低 {1}%", "{0} " + devUnit + " · min {1}%"), devs.Count, b.LowestPercent)
+                : string.Format(UiLocalizer.T("{0} 台 · 休眠中", "{0} " + devUnit + " · sleeping"), devs.Count);
             _batSummaryText.Foreground = b.AnyLowAlert ? _palette.AccentRed : _palette.TextSecondary;
 
             string sig = BuildBatterySig(devs);
@@ -1917,7 +1930,7 @@ namespace ControlCenter
             StackPanel cell = new StackPanel();
             cell.HorizontalAlignment = HorizontalAlignment.Center;
             cell.Margin = new Thickness(2, 2, 2, 2);
-            cell.ToolTip = string.Format("{0}\n状态: {1} · 电量: {2}",
+            cell.ToolTip = string.Format(UiLocalizer.T("{0}\n状态: {1} · 电量: {2}", "{0}\nStatus: {1} · Battery: {2}"),
                 d.DisplayName,
                 FormatBatteryStateCn(d.State, d.IsFromCache),
                 d.Percent >= 0 ? (d.Percent.ToString() + "%") : "--");
@@ -1948,22 +1961,22 @@ namespace ControlCenter
 
             if (!tel.MiniScreenConnected || tel.MiniScreen == null)
             {
-                _hwTopLeft.Text = "实时硬件（基础模式）";
+                _hwTopLeft.Text = UiLocalizer.T("实时硬件（基础模式）", "Telemetry (Basic)");
                 _hwFpsBadge.Visibility = Visibility.Collapsed;
                 _hwAnomalyBadge.Visibility = Visibility.Collapsed;
                 if (_hwCpuTitle != null) _hwCpuTitle.Text = "CPU";
-                _hwCpuVal.Text = string.Format("占用 {0:0}%", tel.FallbackCpuLoadPct);
-                _hwCpuSub.Text = "副屏服务未运行";
+                _hwCpuVal.Text = string.Format(UiLocalizer.T("占用 {0:0}%", "Load {0:0}%"), tel.FallbackCpuLoadPct);
+                _hwCpuSub.Text = UiLocalizer.T("副屏服务未运行", "MiniScreen offline");
                 if (_hwGpuTitle != null) _hwGpuTitle.Text = "GPU";
                 _hwGpuVal.Text = "--";
-                _hwGpuSub.Text = "启动 MiniScreen 获取";
+                _hwGpuSub.Text = UiLocalizer.T("启动 MiniScreen 获取", "Start MiniScreen");
                 _hwRamVal.Text = tel.FallbackRamTotalGB > 0
                     ? string.Format("{0:0.0} / {1:0} GB", tel.FallbackRamUsedGB, tel.FallbackRamTotalGB)
                     : "--";
                 if (_hwRamSub != null) _hwRamSub.Text = string.Format("{0:0}%", tel.FallbackRamPct);
                 UpdateRamBar(tel.FallbackRamPct);
                 _hwNetVal.Text = "--";
-                _hwNetSub.Text = "离线";
+                _hwNetSub.Text = UiLocalizer.T("离线", "Offline");
                 if (_hwSessionRow != null) _hwSessionRow.Visibility = Visibility.Collapsed;
                 return;
             }
@@ -1972,7 +1985,7 @@ namespace ControlCenter
 
             if (m.HasFps && m.Fps >= 10f)
             {
-                _hwTopLeft.Text = string.IsNullOrEmpty(m.FpsAppName) ? "游戏中" : TrimLabel(m.FpsAppName, 12);
+                _hwTopLeft.Text = string.IsNullOrEmpty(m.FpsAppName) ? UiLocalizer.T("游戏中", "In-Game") : TrimLabel(m.FpsAppName, 12);
                 string fpsTxt = m.Fps1PctLow > 0f
                     ? string.Format("{0:0} FPS · 1%L {1:0}", m.Fps, m.Fps1PctLow)
                     : string.Format("{0:0} FPS", m.Fps);
@@ -1982,13 +1995,15 @@ namespace ControlCenter
             }
             else
             {
-                _hwTopLeft.Text = m.EtwActive ? "实时硬件 · ETW" : (m.RtssRunning ? "实时硬件 · RTSS" : "实时硬件");
+                _hwTopLeft.Text = m.EtwActive
+                    ? UiLocalizer.T("实时硬件 · ETW", "Telemetry · ETW")
+                    : (m.RtssRunning ? UiLocalizer.T("实时硬件 · RTSS", "Telemetry · RTSS") : UiLocalizer.T("实时硬件", "Telemetry"));
                 _hwFpsBadge.Visibility = Visibility.Collapsed;
             }
 
             if (m.AnomalySessionCount > 0)
             {
-                _hwAnomalyText.Text = "异常 " + m.AnomalySessionCount.ToString();
+                _hwAnomalyText.Text = UiLocalizer.T("异常 ", "Alerts ") + m.AnomalySessionCount.ToString();
                 _hwAnomalyBadge.Visibility = Visibility.Visible;
             }
             else
@@ -2003,13 +2018,17 @@ namespace ControlCenter
             }
             if (m.CpuAvailable)
             {
-                _hwCpuVal.Text = string.Format("{0:0}°C · {1:0}%", m.CpuTempC, m.CpuLoadPct);
-                _hwCpuSub.Text = string.Format("{0:0.00} GHz · {1:0}W", m.CpuClockGHz, m.CpuPowerW);
+                _hwCpuVal.Text = m.CpuTempC > 0f
+                    ? string.Format("{0:0}°C · {1:0}%", m.CpuTempC, m.CpuLoadPct)
+                    : string.Format(UiLocalizer.T("负载 {0:0}%", "Load {0:0}%"), m.CpuLoadPct);
+                _hwCpuSub.Text = m.CpuPowerW > 0f
+                    ? string.Format("{0:0.00} GHz · {1:0}W", m.CpuClockGHz, m.CpuPowerW)
+                    : string.Format("{0:0.00} GHz", m.CpuClockGHz);
             }
             else
             {
-                _hwCpuVal.Text = string.Format("负载 {0:0}%", m.CpuLoadPct);
-                _hwCpuSub.Text = "温度传感器未就绪";
+                _hwCpuVal.Text = string.Format(UiLocalizer.T("负载 {0:0}%", "Load {0:0}%"), m.CpuLoadPct);
+                _hwCpuSub.Text = UiLocalizer.T("温度传感器未就绪", "Temp sensor unavailable");
             }
 
             // GPU rich tile
@@ -2019,18 +2038,23 @@ namespace ControlCenter
             }
             if (m.GpuAvailable)
             {
-                _hwGpuVal.Text = string.Format("{0:0}°C · {1:0}%", m.GpuTempC, m.GpuLoadPct);
-                _hwGpuSub.Text = string.Format("显存 {0:0.0}/{1:0}G · {2:0}W", m.GpuVramUsedGB, m.GpuVramTotalGB, m.GpuPowerW);
+                _hwGpuVal.Text = m.GpuTempC > 0f
+                    ? string.Format("{0:0}°C · {1:0}%", m.GpuTempC, m.GpuLoadPct)
+                    : string.Format(UiLocalizer.T("负载 {0:0}%", "Load {0:0}%"), m.GpuLoadPct);
+                _hwGpuSub.Text = m.GpuPowerW > 0f
+                    ? string.Format(UiLocalizer.T("显存 {0:0.0}/{1:0}G · {2:0}W", "VRAM {0:0.0}/{1:0}G · {2:0}W"), m.GpuVramUsedGB, m.GpuVramTotalGB, m.GpuPowerW)
+                    : string.Format(UiLocalizer.T("显存 {0:0.0}/{1:0}G", "VRAM {0:0.0}/{1:0}G"), m.GpuVramUsedGB, m.GpuVramTotalGB);
                 if (_hwGpuBox != null)
                 {
-                    _hwGpuBox.ToolTip = string.Format("{0}\n核心频率: {1:0} MHz · 功耗: {2:0.0}W · 风扇: {3:0}%",
+                    _hwGpuBox.ToolTip = string.Format(
+                        UiLocalizer.T("{0}\n核心频率: {1:0} MHz · 功耗: {2:0.0}W · 风扇: {3:0}%", "{0}\nCore Clock: {1:0} MHz · Power: {2:0.0}W · Fan: {3:0}%"),
                         m.GpuName, m.GpuClockMHz, m.GpuPowerW, m.GpuFanPct);
                 }
             }
             else
             {
                 _hwGpuVal.Text = "--";
-                _hwGpuSub.Text = "未检测到显卡";
+                _hwGpuSub.Text = UiLocalizer.T("未检测到显卡", "No GPU detected");
             }
 
             // RAM rich tile
@@ -2050,7 +2074,7 @@ namespace ControlCenter
             }
             else
             {
-                _hwNetVal.Text = "Ping 超时";
+                _hwNetVal.Text = UiLocalizer.T("Ping 超时", "Ping timeout");
                 _hwNetVal.Foreground = _palette.AccentRed;
             }
             _hwNetSub.Text = string.Format("↓ {0} · ↑ {1}", FormatRateCompact(m.NetDownBytesPerSec), FormatRateCompact(m.NetUpBytesPerSec));
@@ -2061,7 +2085,8 @@ namespace ControlCenter
                 _hwSessionRow.Visibility = Visibility.Visible;
                 if (m.HasLiveSession && m.LiveSessionAvgFps > 0f)
                 {
-                    _hwSessionText.Text = string.Format("本局 {0} ({1}) · 均 {2:0} · Low {3:0} / 均L {4:0}",
+                    _hwSessionText.Text = string.Format(
+                        UiLocalizer.T("本局 {0} ({1}) · 均 {2:0} · Low {3:0} / 均L {4:0}", "Live {0} ({1}) · Avg {2:0} · 1%L {3:0}/{4:0}"),
                         TrimLabel(m.LiveSessionApp, 10),
                         FormatShortDur(m.LiveSessionDurationSec),
                         m.LiveSessionAvgFps,
@@ -2070,7 +2095,8 @@ namespace ControlCenter
                 }
                 else if (m.HasLastSession && m.LastSessionAvgFps > 0f)
                 {
-                    _hwSessionText.Text = string.Format("上局 {0} ({1}) · 均 {2:0} · Low {3:0} / 均L {4:0}",
+                    _hwSessionText.Text = string.Format(
+                        UiLocalizer.T("上局 {0} ({1}) · 均 {2:0} · Low {3:0} / 均L {4:0}", "Last {0} ({1}) · Avg {2:0} · 1%L {3:0}/{4:0}"),
                         TrimLabel(m.LastSessionApp, 10),
                         FormatShortDur(m.LastSessionDurationSec),
                         m.LastSessionAvgFps,
@@ -2079,7 +2105,7 @@ namespace ControlCenter
                 }
                 else
                 {
-                    _hwSessionText.Text = "帧率会话 · 退游自动统计 (保留7天/30条)";
+                    _hwSessionText.Text = UiLocalizer.T("帧率会话 · 退游自动统计 (保留7天/30条)", "FPS Sessions · Auto-logged (7d / 30 max)");
                 }
             }
         }
@@ -2145,21 +2171,21 @@ namespace ControlCenter
             AudioSnapshot snap = _controller.Audio.GetSnapshot();
             StackPanel root = new StackPanel();
 
-            root.Children.Add(BuildSubViewHeader("音频设备", delegate()
+            root.Children.Add(BuildSubViewHeader(UiLocalizer.T("音频设备", "Audio Devices"), delegate()
             {
                 _currentView = ViewKind.Main;
                 RebuildUI();
             }));
 
             // Playback outputs
-            TextBlock outTitle = CreateText("输出设备（点击切换默认播放）", 11, FontWeights.SemiBold, _palette.TextSecondary);
+            TextBlock outTitle = CreateText(UiLocalizer.T("输出设备（点击切换默认播放）", "Output Devices (click to set default)"), 11, FontWeights.SemiBold, _palette.TextSecondary);
             outTitle.Margin = new Thickness(3, 2, 0, 6);
             root.Children.Add(outTitle);
 
             StackPanel outStack = new StackPanel();
             if (snap.OutputDevices.Count == 0)
             {
-                outStack.Children.Add(CreateText("未检测到活动播放设备", 11.5, FontWeights.Normal, _palette.TextSecondary));
+                outStack.Children.Add(CreateText(UiLocalizer.T("未检测到活动播放设备", "No active playback devices"), 11.5, FontWeights.Normal, _palette.TextSecondary));
             }
             else
             {
@@ -2227,8 +2253,8 @@ namespace ControlCenter
             List<AudioAppSessionItem> appSessions = _controller.Audio.GetAppSessions();
             TextBlock mixTitle = CreateText(
                 appSessions.Count > 0
-                    ? string.Format("应用音量混音器（{0} 个应用）", appSessions.Count)
-                    : "应用音量混音器",
+                    ? string.Format(UiLocalizer.T("应用音量混音器（{0} 个应用）", "App Volume Mixer ({0})"), appSessions.Count)
+                    : UiLocalizer.T("应用音量混音器", "App Volume Mixer"),
                 11,
                 FontWeights.SemiBold,
                 _palette.TextSecondary);
@@ -2238,7 +2264,7 @@ namespace ControlCenter
             StackPanel mixStack = new StackPanel();
             if (appSessions.Count == 0)
             {
-                mixStack.Children.Add(CreateText("当前无发声应用会话", 11, FontWeights.Normal, _palette.TextSecondary));
+                mixStack.Children.Add(CreateText(UiLocalizer.T("当前无发声应用会话", "No active audio sessions"), 11, FontWeights.Normal, _palette.TextSecondary));
             }
             else
             {
@@ -2275,7 +2301,7 @@ namespace ControlCenter
                     topLine.Children.Add(nameWrap);
 
                     TextBlock pctTxt = CreateText(
-                        capMuted ? "静音" : (app.VolumePct.ToString() + "%"),
+                        capMuted ? UiLocalizer.T("静音", "Muted") : (app.VolumePct.ToString() + "%"),
                         10.5,
                         FontWeights.SemiBold,
                         capMuted ? _palette.AccentRed : _palette.TextSecondary);
@@ -2318,10 +2344,12 @@ namespace ControlCenter
             Grid micHdr = new Grid { Margin = new Thickness(3, 2, 3, 6) };
             micHdr.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             micHdr.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            micHdr.Children.Add(CreateText("输入麦克风（" + snap.InputDevices.Count.ToString() + " 台活动）", 11, FontWeights.SemiBold, _palette.TextSecondary));
+            micHdr.Children.Add(CreateText(
+                string.Format(UiLocalizer.T("输入麦克风（{0} 台活动）", "Microphones ({0} active)"), snap.InputDevices.Count),
+                11, FontWeights.SemiBold, _palette.TextSecondary));
 
             Border micAllBtn = CreateCompactActionPill(
-                snap.MicMuted ? "全部取消闭麦" : "一键全部闭麦",
+                snap.MicMuted ? UiLocalizer.T("全部取消闭麦", "Unmute All") : UiLocalizer.T("一键全部闭麦", "Mute All"),
                 snap.MicMuted ? _palette.AccentGreen : _palette.AccentRed,
                 delegate()
                 {
@@ -2335,7 +2363,7 @@ namespace ControlCenter
             StackPanel inStack = new StackPanel();
             if (snap.InputDevices.Count == 0)
             {
-                inStack.Children.Add(CreateText("未检测到活动麦克风", 11.5, FontWeights.Normal, _palette.TextSecondary));
+                inStack.Children.Add(CreateText(UiLocalizer.T("未检测到活动麦克风", "No active microphones"), 11.5, FontWeights.Normal, _palette.TextSecondary));
             }
             else
             {
@@ -2347,9 +2375,11 @@ namespace ControlCenter
                     r.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                     r.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-                    TextBlock mn = CreateText(mic.ShortName + (mic.IsDefault ? "（默认）" : ""), 11.5, FontWeights.Normal, _palette.TextPrimary);
+                    TextBlock mn = CreateText(mic.ShortName + (mic.IsDefault ? UiLocalizer.T("（默认）", " (Default)") : ""), 11.5, FontWeights.Normal, _palette.TextPrimary);
                     mn.TextTrimming = TextTrimming.CharacterEllipsis;
-                    TextBlock ms = CreateText(mic.IsMuted ? "已静音" : "收音中", 11, FontWeights.SemiBold, mic.IsMuted ? _palette.AccentRed : _palette.AccentGreen);
+                    TextBlock ms = CreateText(
+                        mic.IsMuted ? UiLocalizer.T("已静音", "Muted") : UiLocalizer.T("收音中", "Active"),
+                        11, FontWeights.SemiBold, mic.IsMuted ? _palette.AccentRed : _palette.AccentGreen);
                     Grid.SetColumn(mn, 0);
                     Grid.SetColumn(ms, 1);
                     r.Children.Add(mn);
@@ -2368,7 +2398,7 @@ namespace ControlCenter
             List<FpsSessionRecord> records = _controller.Bridge.ReadFpsSessionHistory();
             StackPanel root = new StackPanel();
 
-            root.Children.Add(BuildSubViewHeader("帧率会话记录", delegate()
+            root.Children.Add(BuildSubViewHeader(UiLocalizer.T("帧率会话记录", "FPS Session History"), delegate()
             {
                 _confirmClearFpsArmed = false;
                 _currentView = ViewKind.Main;
@@ -2380,7 +2410,7 @@ namespace ControlCenter
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             TextBlock summary = CreateText(
-                string.Format("最近 7 天共 {0} 局（上限 30 条）", records.Count),
+                string.Format(UiLocalizer.T("最近 7 天共 {0} 局（上限 30 条）", "{0} sessions in last 7 days (max 30)"), records.Count),
                 10.5,
                 FontWeights.Normal,
                 _palette.TextSecondary);
@@ -2389,7 +2419,7 @@ namespace ControlCenter
             bar.Children.Add(summary);
 
             StackPanel barBtns = new StackPanel { Orientation = Orientation.Horizontal };
-            barBtns.Children.Add(CreateSubtlePillButton("原始日志", delegate()
+            barBtns.Children.Add(CreateSubtlePillButton(UiLocalizer.T("原始日志", "Raw Log"), delegate()
             {
                 _controller.Bridge.OpenMiniScreenFpsLog();
             }));
@@ -2397,13 +2427,13 @@ namespace ControlCenter
             if (records.Count > 0)
             {
                 Border clearBtn = _confirmClearFpsArmed
-                    ? CreateCompactActionPill("确认清空", _palette.AccentRed, delegate()
+                    ? CreateCompactActionPill(UiLocalizer.T("确认清空", "Confirm"), _palette.AccentRed, delegate()
                     {
                         _confirmClearFpsArmed = false;
                         _controller.Bridge.ClearMiniScreenFpsLog();
                         RebuildUI();
                     })
-                    : CreateSubtlePillButton("清空", delegate()
+                    : CreateSubtlePillButton(UiLocalizer.T("清空", "Clear"), delegate()
                     {
                         _confirmClearFpsArmed = true;
                         RebuildUI();
@@ -2419,8 +2449,12 @@ namespace ControlCenter
             if (records.Count == 0)
             {
                 StackPanel empty = new StackPanel();
-                empty.Children.Add(CreateText("暂无游戏帧率会话记录", 12, FontWeights.SemiBold, _palette.TextPrimary));
-                TextBlock hint = CreateText("游玩任意游戏 ≥ 15 秒并退出后，MiniScreen 会通过 ETW 自动结算本局平均帧、整局 1% Low 与每秒平均 Low 并记录在此。", 10.5, FontWeights.Normal, _palette.TextSecondary);
+                empty.Children.Add(CreateText(UiLocalizer.T("暂无游戏帧率会话记录", "No FPS sessions recorded yet"), 12, FontWeights.SemiBold, _palette.TextPrimary));
+                TextBlock hint = CreateText(
+                    UiLocalizer.T(
+                        "游玩任意游戏 ≥ 15 秒并退出后，MiniScreen 会通过 ETW 自动结算本局平均帧、整局 1% Low 与每秒平均 Low 并记录在此。",
+                        "Play any game for ≥ 15s and exit; MiniScreen automatically records average FPS and 1% Low via ETW."),
+                    10.5, FontWeights.Normal, _palette.TextSecondary);
                 hint.TextWrapping = TextWrapping.Wrap;
                 hint.Margin = new Thickness(0, 4, 0, 0);
                 empty.Children.Add(hint);
@@ -2468,20 +2502,21 @@ namespace ControlCenter
                 metrics.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(6) });
                 metrics.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-                Border avgBox = CreateSessionMetricBox("平均帧", string.Format("{0:0.0}", rec.AvgFps), _palette.AccentBlue);
+                Border avgBox = CreateSessionMetricBox(UiLocalizer.T("平均帧", "Avg FPS"), string.Format("{0:0.0}", rec.AvgFps), _palette.AccentBlue);
                 Grid.SetColumn(avgBox, 0);
                 metrics.Children.Add(avgBox);
 
-                Border lowBox = CreateSessionMetricBox("整局 1% Low", string.Format("{0:0.0}", rec.OnePctLow), _palette.AccentGreen);
+                Border lowBox = CreateSessionMetricBox(UiLocalizer.T("整局 1% Low", "1% Low"), string.Format("{0:0.0}", rec.OnePctLow), _palette.AccentGreen);
                 Grid.SetColumn(lowBox, 2);
                 metrics.Children.Add(lowBox);
 
-                Border avgLowBox = CreateSessionMetricBox("每秒均 Low", string.Format("{0:0.0}", rec.AvgOnePctLow), _palette.AccentCyan);
+                Border avgLowBox = CreateSessionMetricBox(UiLocalizer.T("每秒均 Low", "Avg 1% Low"), string.Format("{0:0.0}", rec.AvgOnePctLow), _palette.AccentCyan);
                 Grid.SetColumn(avgLowBox, 4);
                 metrics.Children.Add(avgLowBox);
                 sp.Children.Add(metrics);
 
-                string foot = string.Format("最大帧时 {0:0.0}ms · CPU {1} · GPU {2} · Ping {3}",
+                string foot = string.Format(
+                    UiLocalizer.T("最大帧时 {0:0.0}ms · CPU {1} · GPU {2} · Ping {3}", "Max {0:0.0}ms · CPU {1} · GPU {2} · Ping {3}"),
                     rec.MaxFrameTimeMs, rec.CpuTempText, rec.GpuTempText, rec.PingText);
                 TextBlock footTxt = CreateText(foot, 9.5, FontWeights.Normal, _palette.TextTertiary);
                 footTxt.Margin = new Thickness(1, 6, 0, 0);
@@ -2517,7 +2552,7 @@ namespace ControlCenter
             ServiceStatusInfo[] services = _controller.Bridge.GetServiceStatuses();
             StackPanel root = new StackPanel();
 
-            root.Children.Add(BuildSubViewHeader("后台解耦服务", delegate()
+            root.Children.Add(BuildSubViewHeader(UiLocalizer.T("后台解耦服务", "Background Services"), delegate()
             {
                 _currentView = ViewKind.Main;
                 RebuildUI();
@@ -2526,9 +2561,11 @@ namespace ControlCenter
             // Self-healing watchdog status strip
             string healSummary = _controller.Config.SelfHealingEnabled
                 ? (_controller.Bridge.SelfHealCount > 0
-                    ? string.Format("30秒闪退自愈已开启 · {0}（累计 {1} 次）", _controller.Bridge.LastSelfHealNote, _controller.Bridge.SelfHealCount)
-                    : "30秒闪退自愈已开启 · 后台服务状态正常")
-                : "自动守护已关闭（可在偏好设置中开启）";
+                    ? string.Format(
+                        UiLocalizer.T("30秒闪退自愈已开启 · {0}（累计 {1} 次）", "30s self-healing active · {0} ({1} total)"),
+                        _controller.Bridge.LastSelfHealNote, _controller.Bridge.SelfHealCount)
+                    : UiLocalizer.T("30秒闪退自愈已开启 · 后台服务状态正常", "30s self-healing active · All workers healthy"))
+                : UiLocalizer.T("自动守护已关闭（可在偏好设置中开启）", "Self-healing disabled (enable in Preferences)");
             Border healPill = new Border
             {
                 CornerRadius = new CornerRadius(9),
@@ -2560,12 +2597,15 @@ namespace ControlCenter
                     Margin = new Thickness(0, 1, 6, 0),
                     VerticalAlignment = VerticalAlignment.Center
                 });
-                nameLine.Children.Add(CreateText(svc.DisplayName, 12.5, FontWeights.SemiBold, _palette.TextPrimary));
+                string svcTitle = UiLocalizer.IsEnglish
+                    ? (svc.Key == "PowerModeSwitcher" ? "Power & Gaming Automation" : (svc.Key == "MiniScreen" ? "USB LCD & Telemetry" : "Peripheral Battery Hub"))
+                    : svc.DisplayName;
+                nameLine.Children.Add(CreateText(svcTitle, 12.5, FontWeights.SemiBold, _palette.TextPrimary));
                 left.Children.Add(nameLine);
 
                 string stLine = svc.SnapshotConnected
-                    ? (svc.TrayVisible ? "运行中 · 独立托盘已显示" : "运行中 · 托盘已收口")
-                    : (svc.Running ? "进程运行中 · 等待快照" : "未运行");
+                    ? (svc.TrayVisible ? UiLocalizer.T("运行中 · 独立托盘已显示", "Running · Tray visible") : UiLocalizer.T("运行中 · 托盘已收口", "Running · Tray managed"))
+                    : (svc.Running ? UiLocalizer.T("进程运行中 · 等待快照", "Running · Waiting for IPC") : UiLocalizer.T("未运行", "Stopped"));
                 TextBlock sub = CreateText(svc.Key + " · " + stLine, 10.5, FontWeights.Normal, _palette.TextSecondary);
                 sub.Margin = new Thickness(13.5, 2, 0, 0);
                 left.Children.Add(sub);
@@ -2575,13 +2615,13 @@ namespace ControlCenter
                 sp.Children.Add(top);
 
                 StackPanel btns = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(13, 9, 0, 0) };
-                btns.Children.Add(CreateSubtlePillButton("打开原面板", delegate()
+                btns.Children.Add(CreateSubtlePillButton(UiLocalizer.T("打开原面板", "Open Panel"), delegate()
                 {
                     HidePopover();
                     _controller.Bridge.OpenServicePopover(capKey);
                 }));
 
-                Border restartBtn = CreateSubtlePillButton("重启", delegate()
+                Border restartBtn = CreateSubtlePillButton(UiLocalizer.T("重启", "Restart"), delegate()
                 {
                     _controller.Bridge.RestartServiceAsync(capKey);
                     ScheduleDelayedRebuild(950);
@@ -2589,7 +2629,7 @@ namespace ControlCenter
                 restartBtn.Margin = new Thickness(6, 0, 0, 0);
                 btns.Children.Add(restartBtn);
 
-                Border toggleBtn = CreateSubtlePillButton(svc.Running ? "停止" : "启动", delegate()
+                Border toggleBtn = CreateSubtlePillButton(svc.Running ? UiLocalizer.T("停止", "Stop") : UiLocalizer.T("启动", "Start"), delegate()
                 {
                     if (svc.Running) _controller.Bridge.StopServiceAsync(capKey);
                     else _controller.Bridge.StartServiceAsync(capKey);
@@ -2610,7 +2650,7 @@ namespace ControlCenter
             footer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
             footer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            Border pullBtn = CreateCompactActionPill("拉起并收口全部托盘", _palette.AccentBlue, delegate()
+            Border pullBtn = CreateCompactActionPill(UiLocalizer.T("拉起并收口全部托盘", "Start & Manage All"), _palette.AccentBlue, delegate()
             {
                 _controller.Bridge.EnsureManagedServicesRunningAsync();
                 ScheduleDelayedRebuild(1100);
@@ -2619,7 +2659,7 @@ namespace ControlCenter
             Grid.SetColumn(pullBtn, 0);
             footer.Children.Add(pullBtn);
 
-            Border restoreBtn = CreateSubtlePillButton("临时显示全部子托盘", delegate()
+            Border restoreBtn = CreateSubtlePillButton(UiLocalizer.T("临时显示全部子托盘", "Show Worker Trays"), delegate()
             {
                 _controller.Bridge.RestoreWorkerTrayIconsSync();
                 ScheduleDelayedRebuild(400);
@@ -2638,20 +2678,20 @@ namespace ControlCenter
             ControlCenterConfig cfg = _controller.Config;
             StackPanel root = new StackPanel();
 
-            root.Children.Add(BuildSubViewHeader("偏好设置", delegate()
+            root.Children.Add(BuildSubViewHeader(UiLocalizer.T("偏好设置", "Preferences"), delegate()
             {
                 _currentView = ViewKind.Main;
                 RebuildUI();
             }));
 
-            // Appearance card
+            // Appearance & Language card
             StackPanel themeCard = new StackPanel();
-            themeCard.Children.Add(CreateText("面板外观主题", 11.5, FontWeights.SemiBold, _palette.TextPrimary));
+            themeCard.Children.Add(CreateText(UiLocalizer.T("面板外观主题", "Appearance"), 11.5, FontWeights.SemiBold, _palette.TextPrimary));
             int themeIdx = string.Equals(cfg.ThemePreference, "light", StringComparison.OrdinalIgnoreCase)
                 ? 1
                 : (string.Equals(cfg.ThemePreference, "dark", StringComparison.OrdinalIgnoreCase) ? 2 : 0);
             Border seg = AppleControls.CreateSegmentedControl(
-                new string[] { "跟随系统", "浅色", "深色" },
+                new string[] { UiLocalizer.T("跟随系统", "Auto"), UiLocalizer.T("浅色", "Light"), UiLocalizer.T("深色", "Dark") },
                 themeIdx,
                 _palette,
                 delegate(int idx)
@@ -2663,7 +2703,31 @@ namespace ControlCenter
             seg.Margin = new Thickness(0, 7, 0, 0);
             themeCard.Children.Add(seg);
             themeCard.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 9, 0, 8)));
-            themeCard.Children.Add(BuildSwitchRow("Win11 原生毛玻璃背景", "启用系统 Acrylic 磨砂透明质感", cfg.EnableAcrylicBackdrop, delegate(bool v)
+
+            themeCard.Children.Add(CreateText(UiLocalizer.T("界面语言 / Language", "Language / 界面语言"), 11.5, FontWeights.SemiBold, _palette.TextPrimary));
+            int langIdx = string.Equals(cfg.LanguagePreference, "zh", StringComparison.OrdinalIgnoreCase)
+                ? 1
+                : (string.Equals(cfg.LanguagePreference, "en", StringComparison.OrdinalIgnoreCase) ? 2 : 0);
+            Border langSeg = AppleControls.CreateSegmentedControl(
+                new string[] { UiLocalizer.T("自动", "Auto"), "中文", "English" },
+                langIdx,
+                _palette,
+                delegate(int idx)
+                {
+                    string pref = idx == 1 ? "zh" : (idx == 2 ? "en" : "auto");
+                    cfg.LanguagePreference = pref;
+                    UiLocalizer.SetPreference(pref);
+                    _controller.SaveConfig();
+                    RebuildUI();
+                });
+            langSeg.Margin = new Thickness(0, 7, 0, 0);
+            themeCard.Children.Add(langSeg);
+            themeCard.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 9, 0, 8)));
+
+            themeCard.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("Win11 原生毛玻璃背景", "Windows 11 Acrylic Backdrop"),
+                UiLocalizer.T("启用系统 Acrylic 磨砂透明质感", "Enable native Acrylic translucent background"),
+                cfg.EnableAcrylicBackdrop, delegate(bool v)
             {
                 cfg.EnableAcrylicBackdrop = v;
                 _controller.SaveConfig();
@@ -2675,7 +2739,10 @@ namespace ControlCenter
 
             // Auto-start & Consolidation card
             StackPanel autoStack = new StackPanel();
-            autoStack.Children.Add(BuildSwitchRow("ControlCenter 开机自动启动", "仅需保留此一项，自动托管后台工具", ConfigStore.IsAutoStartEnabled(), delegate(bool v)
+            autoStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("ControlCenter 开机自动启动", "Launch ControlCenter at Startup"),
+                UiLocalizer.T("仅需保留此一项，自动托管后台工具", "Automatically supervises all background workers"),
+                ConfigStore.IsAutoStartEnabled(), delegate(bool v)
             {
                 ConfigStore.SetAutoStart(v);
             }));
@@ -2685,7 +2752,7 @@ namespace ControlCenter
             {
                 autoStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
                 Border migrateBtn = CreateCompactActionPill(
-                    string.Format("一键收口开机自启（清除 {0} 个旧自启项并仅保留总控）", legacyCount),
+                    string.Format(UiLocalizer.T("一键收口开机自启（清除 {0} 个旧自启项并仅保留总控）", "Consolidate Startup ({0} legacy entries)"), legacyCount),
                     _palette.AccentBlue,
                     delegate()
                     {
@@ -2697,21 +2764,30 @@ namespace ControlCenter
             }
 
             autoStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            autoStack.Children.Add(BuildSwitchRow("统一转发子工具气泡通知", "低电量与游戏切换由总控图标统一提示", cfg.RelayNotifications, delegate(bool v)
+            autoStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("统一转发子工具气泡通知", "Relay Worker Notifications"),
+                UiLocalizer.T("低电量与游戏切换由总控图标统一提示", "Show low-battery and game alerts from ControlCenter"),
+                cfg.RelayNotifications, delegate(bool v)
             {
                 cfg.RelayNotifications = v;
                 _controller.SaveConfig();
             }));
 
             autoStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            autoStack.Children.Add(BuildSwitchRow("后台服务 30 秒闪退自愈", "子工具意外退出时自动静默拉起（手动停止除外）", cfg.SelfHealingEnabled, delegate(bool v)
+            autoStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("后台服务 30 秒闪退自愈", "30s Worker Crash Self-Healing"),
+                UiLocalizer.T("子工具意外退出时自动静默拉起（手动停止除外）", "Silently restarts crashed workers (except manual stop)"),
+                cfg.SelfHealingEnabled, delegate(bool v)
             {
                 cfg.SelfHealingEnabled = v;
                 _controller.SaveConfig();
             }));
 
             autoStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            autoStack.Children.Add(BuildSwitchRow("仅退出总控时恢复子托盘", "防止关闭总控后后台工具找不到入口", cfg.RestoreWorkerTraysOnExit, delegate(bool v)
+            autoStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("仅退出总控时恢复子托盘", "Restore Worker Trays on Exit"),
+                UiLocalizer.T("防止关闭总控后后台工具找不到入口", "Restores hidden worker tray icons when exiting"),
+                cfg.RestoreWorkerTraysOnExit, delegate(bool v)
             {
                 cfg.RestoreWorkerTraysOnExit = v;
                 _controller.SaveConfig();
@@ -2723,8 +2799,10 @@ namespace ControlCenter
 
             // Unified single-file backup & restore card (placed prominently above toggle groups)
             StackPanel bkStack = new StackPanel();
-            bkStack.Children.Add(CreateText("统一配置备份与还原", 11.5, FontWeights.SemiBold, _palette.TextPrimary));
-            TextBlock bkSub = CreateText("一键打包导出/还原全部 4 个工具的 JSON 配置（电源模式、游戏名单、副屏、外设与总控）", 10, FontWeights.Normal, _palette.TextSecondary);
+            bkStack.Children.Add(CreateText(UiLocalizer.T("统一配置备份与还原", "Unified Config Backup & Restore"), 11.5, FontWeights.SemiBold, _palette.TextPrimary));
+            TextBlock bkSub = CreateText(
+                UiLocalizer.T("一键打包导出/还原全部 4 个工具的 JSON 配置（电源模式、游戏名单、副屏、外设与总控）", "Export or restore JSON configs for all 4 tools in one file"),
+                10, FontWeights.Normal, _palette.TextSecondary);
             bkSub.TextWrapping = TextWrapping.Wrap;
             bkSub.Margin = new Thickness(0, 2, 0, 8);
             bkStack.Children.Add(bkSub);
@@ -2734,7 +2812,7 @@ namespace ControlCenter
             bkBtns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
             bkBtns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            Border exportBtn = CreateCompactActionPill("导出全部配置", _palette.AccentBlue, delegate()
+            Border exportBtn = CreateCompactActionPill(UiLocalizer.T("导出全部配置", "Export All"), _palette.AccentBlue, delegate()
             {
                 RunExportConfigDialog();
             });
@@ -2742,7 +2820,7 @@ namespace ControlCenter
             Grid.SetColumn(exportBtn, 0);
             bkBtns.Children.Add(exportBtn);
 
-            Border importBtn = CreateSubtlePillButton("从备份还原", delegate()
+            Border importBtn = CreateSubtlePillButton(UiLocalizer.T("从备份还原", "Restore Backup"), delegate()
             {
                 RunImportConfigDialog();
             });
@@ -2766,25 +2844,37 @@ namespace ControlCenter
 
             // Sliders & Mic card
             StackPanel optStack = new StackPanel();
-            optStack.Children.Add(BuildSwitchRow("一键闭麦静音全部麦克风", "关闭时仅静音系统默认通讯麦克风", cfg.MuteAllMicrophones, delegate(bool v)
+            optStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("一键闭麦静音全部麦克风", "Mute All Microphones"),
+                UiLocalizer.T("关闭时仅静音系统默认通讯麦克风", "When off, mutes only the default comms mic"),
+                cfg.MuteAllMicrophones, delegate(bool v)
             {
                 cfg.MuteAllMicrophones = v;
                 _controller.SaveConfig();
             }));
             optStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            optStack.Children.Add(BuildSwitchRow("显示主显示器亮度滑块", "DDC/CI 硬件亮度调节", cfg.ShowMainMonitorSlider, delegate(bool v)
+            optStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("显示主显示器亮度滑块", "Show Main Display Brightness Slider"),
+                UiLocalizer.T("DDC/CI 硬件亮度调节", "Hardware DDC/CI & WMI brightness control"),
+                cfg.ShowMainMonitorSlider, delegate(bool v)
             {
                 cfg.ShowMainMonitorSlider = v;
                 _controller.SaveConfig();
             }));
             optStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            optStack.Children.Add(BuildSwitchRow("显示桌面副屏亮度滑块", "联动 MiniScreen 亮度与背光开关", cfg.ShowMiniScreenSlider, delegate(bool v)
+            optStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("显示桌面副屏亮度滑块", "Show MiniScreen Brightness Slider"),
+                UiLocalizer.T("联动 MiniScreen 亮度与背光开关", "Controls MiniScreen brightness and backlight"),
+                cfg.ShowMiniScreenSlider, delegate(bool v)
             {
                 cfg.ShowMiniScreenSlider = v;
                 _controller.SaveConfig();
             }));
             optStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            optStack.Children.Add(BuildSwitchRow("显示系统音量滑块", "联动当前默认音频输出音量", cfg.ShowVolumeSlider, delegate(bool v)
+            optStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("显示系统音量滑块", "Show System Volume Slider"),
+                UiLocalizer.T("联动当前默认音频输出音量", "Controls default playback device volume"),
+                cfg.ShowVolumeSlider, delegate(bool v)
             {
                 cfg.ShowVolumeSlider = v;
                 _controller.SaveConfig();
@@ -2795,19 +2885,28 @@ namespace ControlCenter
 
             // Managed services toggles
             StackPanel svcStack = new StackPanel();
-            svcStack.Children.Add(BuildSwitchRow("随总控启动 PowerModeSwitcher", "电源模式、游戏增强与 Win 键防误触", cfg.ManagePowerModeSwitcher, delegate(bool v)
+            svcStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("随总控启动 PowerModeSwitcher", "Manage PowerModeSwitcher"),
+                UiLocalizer.T("电源模式、游戏增强与 Win 键防误触", "Power plans, GameWatcher, IME lock & WinKeyGuard"),
+                cfg.ManagePowerModeSwitcher, delegate(bool v)
             {
                 cfg.ManagePowerModeSwitcher = v;
                 _controller.SaveConfig();
             }));
             svcStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            svcStack.Children.Add(BuildSwitchRow("随总控启动 MiniScreen", "USB 副屏推帧与 ETW 实时硬件采集", cfg.ManageMiniScreen, delegate(bool v)
+            svcStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("随总控启动 MiniScreen", "Manage MiniScreen"),
+                UiLocalizer.T("USB 副屏推帧与 ETW 实时硬件采集", "USB LCD companion & ETW hardware telemetry"),
+                cfg.ManageMiniScreen, delegate(bool v)
             {
                 cfg.ManageMiniScreen = v;
                 _controller.SaveConfig();
             }));
             svcStack.Children.Add(AppleControls.CreateHairline(_palette, new Thickness(0, 8, 0, 8)));
-            svcStack.Children.Add(BuildSwitchRow("随总控启动 BatteryHub", "无线外设电量轮询与低电量提醒", cfg.ManageBatteryHub, delegate(bool v)
+            svcStack.Children.Add(BuildSwitchRow(
+                UiLocalizer.T("随总控启动 BatteryHub", "Manage BatteryHub"),
+                UiLocalizer.T("无线外设电量轮询与低电量提醒", "Wireless peripheral battery polling & alerts"),
+                cfg.ManageBatteryHub, delegate(bool v)
             {
                 cfg.ManageBatteryHub = v;
                 _controller.SaveConfig();
@@ -2824,9 +2923,9 @@ namespace ControlCenter
             try
             {
                 SaveFileDialog dlg = new SaveFileDialog();
-                dlg.Title = "导出 Little Tools 全部配置";
-                dlg.Filter = "JSON 备份文件 (*.json)|*.json";
-                dlg.FileName = "LittleTools-backup-" + DateTime.Now.ToString("yyyyMMdd") + ".json";
+                dlg.Title = UiLocalizer.T("导出 ControlCenter 全部配置", "Export ControlCenter Config Backup");
+                dlg.Filter = UiLocalizer.T("JSON 备份文件 (*.json)|*.json", "JSON Backup (*.json)|*.json");
+                dlg.FileName = "ControlCenter-backup-" + DateTime.Now.ToString("yyyyMMdd") + ".json";
                 if (dlg.ShowDialog(this) == true)
                 {
                     int count;
@@ -2834,12 +2933,14 @@ namespace ControlCenter
                     if (ConfigBackupManager.ExportAll(_controller.Config, dlg.FileName, out count, out err))
                     {
                         _backupFeedbackIsError = false;
-                        _backupFeedbackText = string.Format("已成功导出 {0} 份配置至 {1}", count, System.IO.Path.GetFileName(dlg.FileName));
+                        _backupFeedbackText = string.Format(
+                            UiLocalizer.T("已成功导出 {0} 份配置至 {1}", "Exported {0} configs to {1}"),
+                            count, System.IO.Path.GetFileName(dlg.FileName));
                     }
                     else
                     {
                         _backupFeedbackIsError = true;
-                        _backupFeedbackText = "导出失败：" + err;
+                        _backupFeedbackText = UiLocalizer.T("导出失败：", "Export failed: ") + err;
                     }
                     RebuildUI();
                 }
@@ -2858,8 +2959,8 @@ namespace ControlCenter
             try
             {
                 OpenFileDialog dlg = new OpenFileDialog();
-                dlg.Title = "从备份还原 Little Tools 配置";
-                dlg.Filter = "JSON 备份文件 (*.json)|*.json";
+                dlg.Title = UiLocalizer.T("从备份还原 ControlCenter 配置", "Restore ControlCenter Config Backup");
+                dlg.Filter = UiLocalizer.T("JSON 备份文件 (*.json)|*.json", "JSON Backup (*.json)|*.json");
                 if (dlg.ShowDialog(this) == true)
                 {
                     int count;
@@ -2868,12 +2969,14 @@ namespace ControlCenter
                     {
                         _controller.ReloadConfigAfterRestore();
                         _backupFeedbackIsError = false;
-                        _backupFeedbackText = string.Format("已还原 {0} 份配置并自动重启后台服务生效", count);
+                        _backupFeedbackText = string.Format(
+                            UiLocalizer.T("已还原 {0} 份配置并自动重启后台服务生效", "Restored {0} configs and restarted workers"),
+                            count);
                     }
                     else
                     {
                         _backupFeedbackIsError = true;
-                        _backupFeedbackText = "还原失败：" + err;
+                        _backupFeedbackText = UiLocalizer.T("还原失败：", "Restore failed: ") + err;
                     }
                     RebuildUI();
                 }
@@ -2898,7 +3001,7 @@ namespace ControlCenter
             UIElement backIcon = VectorIcons.Create("back", _palette.AccentBlue, 14, 2.0);
             backIcon.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
             backContent.Children.Add(backIcon);
-            TextBlock backTxt = CreateText("控制中心", 12, FontWeights.SemiBold, _palette.AccentBlue);
+            TextBlock backTxt = CreateText(UiLocalizer.T("控制中心", "ControlCenter"), 12, FontWeights.SemiBold, _palette.AccentBlue);
             backTxt.VerticalAlignment = VerticalAlignment.Center;
             backTxt.Margin = new Thickness(2, 0, 0, 0);
             backContent.Children.Add(backTxt);
@@ -2908,7 +3011,7 @@ namespace ControlCenter
             backPill.Padding = new Thickness(6, 4, 9, 4);
             backPill.Background = Brushes.Transparent;
             backPill.Cursor = Cursors.Hand;
-            backPill.ToolTip = "返回控制中心主面板 (Esc / 鼠标侧键返回)";
+            backPill.ToolTip = UiLocalizer.T("返回控制中心主面板 (Esc / 鼠标侧键返回)", "Back to ControlCenter (Esc / Mouse Back)");
             backPill.Child = backContent;
             backPill.MouseEnter += delegate(object s, MouseEventArgs e) { backPill.Background = _palette.GhostHover; };
             backPill.MouseLeave += delegate(object s, MouseEventArgs e) { backPill.Background = Brushes.Transparent; };
@@ -3067,8 +3170,13 @@ namespace ControlCenter
 
         private static string ShortPowerLabel(string name)
         {
-            if (string.IsNullOrEmpty(name)) return "模式";
+            if (string.IsNullOrEmpty(name)) return UiLocalizer.T("模式", "Mode");
             string s = name.Trim();
+            if (UiLocalizer.IsEnglish)
+            {
+                string en = UiLocalizer.TranslateModeName(s, "");
+                return en.Length > 8 ? en.Substring(0, 7) + "…" : en;
+            }
             if (s.EndsWith("模式", StringComparison.Ordinal) && s.Length > 2)
             {
                 s = s.Substring(0, s.Length - 2);
@@ -3080,17 +3188,17 @@ namespace ControlCenter
         private static string FormatConnectionCn(string conn)
         {
             if (string.Equals(conn, "Wireless24G", StringComparison.OrdinalIgnoreCase)) return "2.4G";
-            if (string.Equals(conn, "Bluetooth", StringComparison.OrdinalIgnoreCase)) return "蓝牙";
-            if (string.Equals(conn, "Wired", StringComparison.OrdinalIgnoreCase)) return "有线";
-            if (string.Equals(conn, "XboxWireless", StringComparison.OrdinalIgnoreCase)) return "Xbox 无线";
-            return "无线";
+            if (string.Equals(conn, "Bluetooth", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("蓝牙", "BLE");
+            if (string.Equals(conn, "Wired", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("有线", "Wired");
+            if (string.Equals(conn, "XboxWireless", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("Xbox 无线", "Xbox");
+            return UiLocalizer.T("无线", "Wireless");
         }
 
         private static string FormatMiniThemeLabel(string themeId)
         {
-            if (string.Equals(themeId, "cs2_gaming", StringComparison.OrdinalIgnoreCase)) return "游戏";
-            if (string.Equals(themeId, "minimal_clock", StringComparison.OrdinalIgnoreCase)) return "时钟";
-            return "仪表";
+            if (string.Equals(themeId, "cs2_gaming", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("游戏", "Game");
+            if (string.Equals(themeId, "minimal_clock", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("时钟", "Clock");
+            return UiLocalizer.T("仪表", "Dash");
         }
 
         private static string BatteryKindIconKey(string kind)
@@ -3105,10 +3213,10 @@ namespace ControlCenter
 
         private static string FormatBatteryStateCn(string state, bool cached)
         {
-            if (string.Equals(state, "Charging", StringComparison.OrdinalIgnoreCase)) return "充电中";
-            if (string.Equals(state, "Full", StringComparison.OrdinalIgnoreCase)) return "已充满";
-            if (string.Equals(state, "Sleeping", StringComparison.OrdinalIgnoreCase)) return cached ? "休眠(上次记录)" : "休眠中";
-            return "使用中";
+            if (string.Equals(state, "Charging", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("充电中", "Charging");
+            if (string.Equals(state, "Full", StringComparison.OrdinalIgnoreCase)) return UiLocalizer.T("已充满", "Full");
+            if (string.Equals(state, "Sleeping", StringComparison.OrdinalIgnoreCase)) return cached ? UiLocalizer.T("休眠(上次记录)", "Sleeping (cached)") : UiLocalizer.T("休眠中", "Sleeping");
+            return UiLocalizer.T("使用中", "Active");
         }
 
         private static string BuildPowerModesSig(List<PowerModeSummaryItem> modes)

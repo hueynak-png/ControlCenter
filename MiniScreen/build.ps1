@@ -110,6 +110,7 @@ $argsList = @(
     "/out:$outExe",
     '/reference:System.dll',
     '/reference:System.Drawing.dll',
+    '/reference:System.Management.dll',
     '/reference:System.Windows.Forms.dll',
     '/reference:System.Runtime.Serialization.dll',
     "/reference:$(Join-Path $fxDir 'System.Xaml.dll')",

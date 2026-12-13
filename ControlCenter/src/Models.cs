@@ -18,6 +18,10 @@ namespace ControlCenter
         [DataMember]
         public string ThemePreference { get; set; }
 
+        // "auto", "zh", "en"
+        [DataMember]
+        public string LanguagePreference { get; set; }
+
         [DataMember]
         public bool ManagePowerModeSwitcher { get; set; }
 
@@ -70,6 +74,7 @@ namespace ControlCenter
         {
             SchemaVersion = 2;
             ThemePreference = "auto";
+            LanguagePreference = "auto";
             ManagePowerModeSwitcher = true;
             ManageMiniScreen = true;
             ManageBatteryHub = true;
@@ -185,6 +190,8 @@ namespace ControlCenter
                 cfg.SchemaVersion = 2;
             }
             if (string.IsNullOrEmpty(cfg.ThemePreference)) cfg.ThemePreference = "auto";
+            cfg.LanguagePreference = UiLocalizer.NormalizePreference(cfg.LanguagePreference);
+            UiLocalizer.SetPreference(cfg.LanguagePreference);
             if (string.IsNullOrEmpty(cfg.PowerModeExePath)) cfg.PowerModeExePath = @"..\PowerModeSwitcher\PowerModeSwitcher.exe";
             if (string.IsNullOrEmpty(cfg.MiniScreenExePath)) cfg.MiniScreenExePath = @"..\MiniScreen\MiniScreen.exe";
             if (string.IsNullOrEmpty(cfg.BatteryHubExePath)) cfg.BatteryHubExePath = @"..\BatteryHub\BatteryHub.exe";

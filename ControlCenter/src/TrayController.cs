@@ -159,7 +159,7 @@ namespace ControlCenter
                     if (string.Equals(dto.Level, "warning", StringComparison.OrdinalIgnoreCase)) icon = ToolTipIcon.Warning;
                     else if (string.Equals(dto.Level, "error", StringComparison.OrdinalIgnoreCase)) icon = ToolTipIcon.Error;
 
-                    string title = string.IsNullOrEmpty(dto.Title) ? "控制中心" : dto.Title;
+                    string title = string.IsNullOrEmpty(dto.Title) ? UiLocalizer.T("控制中心", "ControlCenter") : dto.Title;
                     string msg = dto.Message ?? "";
                     _trayIcon.ShowBalloonTip(3500, title, msg, icon);
                 }));
@@ -336,27 +336,34 @@ namespace ControlCenter
             bool gameActive = tel.PowerConnected && tel.Power != null && tel.Power.BoostActive;
 
             string modeName = (tel.PowerConnected && tel.Power != null && !string.IsNullOrEmpty(tel.Power.ActiveModeName))
-                ? tel.Power.ActiveModeName
-                : "就绪";
+                ? UiLocalizer.TranslateModeName(tel.Power.ActiveModeName, tel.Power.ActiveModeId)
+                : UiLocalizer.T("就绪", "Ready");
 
-            string micLabel = micMuted ? "已闭麦" : (audio.ActiveMicCount > 0 ? "麦开" : "无麦");
-            string volLabel = audio.MasterMuted ? "静音" : ("音量 " + audio.MasterVolumePct.ToString() + "%");
+            string micLabel = micMuted
+                ? UiLocalizer.T("已闭麦", "Mic Muted")
+                : (audio.ActiveMicCount > 0 ? UiLocalizer.T("麦开", "Mic On") : UiLocalizer.T("无麦", "No Mic"));
+            string volLabel = audio.MasterMuted
+                ? UiLocalizer.T("静音", "Muted")
+                : (UiLocalizer.T("音量 ", "Vol ") + audio.MasterVolumePct.ToString() + "%");
 
             string line2;
             if (tel.BatteryConnected && tel.Battery != null && tel.Battery.LowestPercent >= 0)
             {
-                line2 = string.Format("外设最低 {0}% · {1}", tel.Battery.LowestPercent, volLabel);
+                line2 = string.Format(UiLocalizer.T("外设最低 {0}% · {1}", "Battery {0}% · {1}"), tel.Battery.LowestPercent, volLabel);
             }
             else if (tel.MiniScreenConnected && tel.MiniScreen != null)
             {
-                line2 = string.Format("副屏 {0} · {1}", tel.MiniScreen.LcdConnected ? "已连接" : "未连", volLabel);
+                line2 = string.Format(
+                    UiLocalizer.T("副屏 {0} · {1}", "LCD {0} · {1}"),
+                    tel.MiniScreen.LcdConnected ? UiLocalizer.T("已连接", "On") : UiLocalizer.T("未连", "Off"),
+                    volLabel);
             }
             else
             {
                 line2 = volLabel;
             }
 
-            string tip = string.Format("控制中心 · {0} · {1}\n{2}", modeName, micLabel, line2);
+            string tip = string.Format(UiLocalizer.T("控制中心 · {0} · {1}\n{2}", "ControlCenter · {0} · {1}\n{2}"), modeName, micLabel, line2);
             if (tip.Length > 63) tip = tip.Substring(0, 62) + "…";
             _trayIcon.Text = tip;
 
@@ -458,7 +465,7 @@ namespace ControlCenter
             _menu.ForeColor = isDark ? Color.FromArgb(245, 245, 247) : Color.FromArgb(29, 29, 31);
             _menu.ShowImageMargin = false;
 
-            ToolStripMenuItem openItem = new ToolStripMenuItem("打开控制中心");
+            ToolStripMenuItem openItem = new ToolStripMenuItem(UiLocalizer.T("打开控制中心", "Open ControlCenter"));
             openItem.Font = new Font(_menu.Font, FontStyle.Bold);
             openItem.ForeColor = _menu.ForeColor;
             openItem.Click += delegate(object s, EventArgs e) { _popover.ShowPopover(); };
@@ -473,7 +480,7 @@ namespace ControlCenter
                     PowerModeSummaryItem m = tel.Power.Modes[i];
                     string modeId = m.Id;
                     bool isActive = string.Equals(m.Id, tel.Power.ActiveModeId, StringComparison.OrdinalIgnoreCase);
-                    ToolStripMenuItem mi = new ToolStripMenuItem("电源 · " + m.Name);
+                    ToolStripMenuItem mi = new ToolStripMenuItem(UiLocalizer.T("电源 · ", "Power · ") + UiLocalizer.TranslateModeName(m.Name, m.Id));
                     mi.Checked = isActive;
                     mi.ForeColor = _menu.ForeColor;
                     if (isActive) mi.Font = new Font(_menu.Font, FontStyle.Bold);
@@ -484,7 +491,9 @@ namespace ControlCenter
             }
 
             AudioSnapshot audio = _audio.GetSnapshot();
-            ToolStripMenuItem micItem = new ToolStripMenuItem(audio.MicMuted ? "取消闭麦（恢复全部麦克风）" : "一键闭麦（静音全部麦克风）");
+            ToolStripMenuItem micItem = new ToolStripMenuItem(audio.MicMuted
+                ? UiLocalizer.T("取消闭麦（恢复全部麦克风）", "Unmute Microphones")
+                : UiLocalizer.T("一键闭麦（静音全部麦克风）", "Mute All Microphones"));
             micItem.Checked = audio.MicMuted;
             micItem.ForeColor = audio.MicMuted
                 ? (isDark ? Color.FromArgb(255, 69, 58) : Color.FromArgb(255, 59, 48))
@@ -492,36 +501,36 @@ namespace ControlCenter
             micItem.Click += delegate(object s, EventArgs e) { _audio.ToggleMicrophoneMute(); };
             _menu.Items.Add(micItem);
 
-            ToolStripMenuItem sleepItem = new ToolStripMenuItem("立即熄屏");
+            ToolStripMenuItem sleepItem = new ToolStripMenuItem(UiLocalizer.T("立即熄屏", "Turn Off Display"));
             sleepItem.ForeColor = _menu.ForeColor;
             sleepItem.Click += delegate(object s, EventArgs e) { _bridge.TurnOffScreen(); };
             _menu.Items.Add(sleepItem);
 
             _menu.Items.Add(new ToolStripSeparator());
 
-            ToolStripMenuItem openPms = new ToolStripMenuItem("打开 电源模式 原面板...");
+            ToolStripMenuItem openPms = new ToolStripMenuItem(UiLocalizer.T("打开 电源模式 原面板...", "Open PowerModeSwitcher..."));
             openPms.ForeColor = _menu.ForeColor;
             openPms.Click += delegate(object s, EventArgs e) { _bridge.OpenServicePopover("PowerModeSwitcher"); };
             _menu.Items.Add(openPms);
 
-            ToolStripMenuItem openMini = new ToolStripMenuItem("打开 桌面副屏 原面板...");
+            ToolStripMenuItem openMini = new ToolStripMenuItem(UiLocalizer.T("打开 桌面副屏 原面板...", "Open MiniScreen..."));
             openMini.ForeColor = _menu.ForeColor;
             openMini.Click += delegate(object s, EventArgs e) { _bridge.OpenServicePopover("MiniScreen"); };
             _menu.Items.Add(openMini);
 
-            ToolStripMenuItem openBat = new ToolStripMenuItem("打开 外设电量 原面板...");
+            ToolStripMenuItem openBat = new ToolStripMenuItem(UiLocalizer.T("打开 外设电量 原面板...", "Open BatteryHub..."));
             openBat.ForeColor = _menu.ForeColor;
             openBat.Click += delegate(object s, EventArgs e) { _bridge.OpenServicePopover("BatteryHub"); };
             _menu.Items.Add(openBat);
 
             _menu.Items.Add(new ToolStripSeparator());
 
-            ToolStripMenuItem exitOnly = new ToolStripMenuItem("仅退出控制中心（恢复子工具托盘）");
+            ToolStripMenuItem exitOnly = new ToolStripMenuItem(UiLocalizer.T("仅退出控制中心（恢复子工具托盘）", "Exit ControlCenter (Restore Worker Trays)"));
             exitOnly.ForeColor = _menu.ForeColor;
             exitOnly.Click += delegate(object s, EventArgs e) { ExitControlCenterOnly(); };
             _menu.Items.Add(exitOnly);
 
-            ToolStripMenuItem exitAll = new ToolStripMenuItem("退出全部桌面工具");
+            ToolStripMenuItem exitAll = new ToolStripMenuItem(UiLocalizer.T("退出全部桌面工具", "Exit All Tools"));
             exitAll.ForeColor = isDark ? Color.FromArgb(255, 69, 58) : Color.FromArgb(255, 59, 48);
             exitAll.Click += delegate(object s, EventArgs e) { ExitAllTools(); };
             _menu.Items.Add(exitAll);
