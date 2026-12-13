@@ -1,0 +1,23 @@
+{
+  "AnomalyLogEnabled": true,
+  "AutoClockOnIdle": true,
+  "AutoGameTheme": true,
+  "Brightness": 80,
+  "ComPort": "AUTO",
+  "ExtraIgnoredDesktopProcesses": [],
+  "FollowDisplaySleep": false,
+  "FpsDropMaxTriggerFps": 160,
+  "FpsDropMinBaseline": 60,
+  "FpsDropMinDelta": 35,
+  "FpsDropRatio": 0.6,
+  "Orientation": "landscape",
+  "PingHost": "119.29.29.29",
+  "PingSpikeDeltaMs": 25,
+  "PingSpikeThresholdMs": 60,
+  "PowerModeConfigPath": "..\\PowerModeSwitcher\\modes.json",
+  "RefreshIntervalMs": 1000,
+  "SchemaVersion": 6,
+  "ShowPeripheralBattery": true,
+  "ThemeId": "apple_dark",
+  "TrayThemePreference": "auto"
+}

@@ -1,0 +1,60 @@
+name: Build Windows Binaries
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build all four tools with inbox .NET Framework 4.0 csc.exe
+        shell: pwsh
+        run: |
+          .\build-all.ps1
+
+      - name: Verify compiled executables and generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $expected = @(
+            "ControlCenter\ControlCenter.exe",
+            "PowerModeSwitcher\PowerModeSwitcher.exe",
+            "MiniScreen\MiniScreen.exe",
+            "BatteryHub\BatteryHub.exe"
+          )
+
+          $stage = Join-Path $env:RUNNER_TEMP "ControlCenter-ci-artifacts"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+
+          $lines = @()
+          foreach ($rel in $expected) {
+            if (-not (Test-Path $rel)) {
+              throw "Missing build artifact: $rel"
+            }
+            $item = Get-Item $rel
+            if ($item.Length -le 0) {
+              throw "Empty build artifact: $rel"
+            }
+            $hash = (Get-FileHash -Path $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            $lines += "$hash  $($rel.Replace('\', '/'))"
+            Copy-Item -Path $item.FullName -Destination (Join-Path $stage $item.Name) -Force
+            Write-Host "OK: $rel ($($item.Length) bytes, sha256=$hash)"
+          }
+
+          $lines | Set-Content -Path (Join-Path $stage "SHA256SUMS.txt") -Encoding ascii
+
+      - name: Upload compiled executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControlCenter-win-x64
+          path: ${{ runner.temp }}/ControlCenter-ci-artifacts/*
+          if-no-files-found: error

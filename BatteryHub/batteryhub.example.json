@@ -1,0 +1,11 @@
+{
+  "SchemaVersion": 1,
+  "PollIntervalSec": 30,
+  "LowBatteryAlertEnabled": true,
+  "LowBatteryThresholdPct": 20,
+  "ShowSleepingDevices": true,
+  "TrayIconMode": "battery",
+  "TrayThemePreference": "auto",
+  "Overrides": [],
+  "BatteryCache": []
+}

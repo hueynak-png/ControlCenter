@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug or hardware compatibility issue in ControlCenter
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - ControlCenter
+        - PowerModeSwitcher
+        - MiniScreen
+        - BatteryHub
+        - Shared / Build Script
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Launch ControlCenter.exe
+        2. Click '...'
+        3. Observe '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment & Hardware
+      description: Please include Windows version and relevant hardware (CPU, GPU, monitor, USB LCD, or peripheral model).
+      placeholder: |
+        - Windows version: e.g. Windows 11 24H2 (26100)
+        - ControlCenter version: e.g. v1.0.0
+        - CPU / GPU: e.g. Ryzen 7 7800X3D / RTX 5060 Ti
+        - Monitor / Peripheral (if relevant):
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs or Screenshots
+      description: Attach screenshots or sanitized log snippets (remove any personal info).

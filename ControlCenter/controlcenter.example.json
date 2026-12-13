@@ -1,0 +1,18 @@
+{
+  "SchemaVersion": 1,
+  "ThemePreference": "auto",
+  "AutoTakeoverTrayIcons": true,
+  "RestoreWorkerTraysOnExit": true,
+  "RelayNotifications": true,
+  "MuteAllMicrophones": true,
+  "ShowMainMonitorSlider": true,
+  "ShowMiniScreenSlider": true,
+  "ShowVolumeSlider": true,
+  "SlidersCollapsed": false,
+  "ManagePowerModeSwitcher": true,
+  "ManageMiniScreen": true,
+  "ManageBatteryHub": true,
+  "PowerModeExePath": "..\\PowerModeSwitcher\\PowerModeSwitcher.exe",
+  "MiniScreenExePath": "..\\MiniScreen\\MiniScreen.exe",
+  "BatteryHubExePath": "..\\BatteryHub\\BatteryHub.exe"
+}

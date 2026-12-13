@@ -1,0 +1,65 @@
+{
+  "AutoGameSwitchEnabled": true,
+  "GlobalHotkeysEnabled": false,
+  "HasAddedDefaultGamingMode": true,
+  "HasEnabledDefaultImeLock": true,
+  "HasEnabledDefaultMonitorFps": true,
+  "HasInitializedWinKeyGuard": true,
+  "LastAppliedModeId": "home",
+  "Modes": [
+    {
+      "AcDisplayMinutes": 30,
+      "AcSleepMinutes": 0,
+      "ColorHex": "#30D158",
+      "DcDisplayMinutes": 15,
+      "DcSleepMinutes": 30,
+      "Description": "延长熄屏，插电不待机",
+      "GameBoost": false,
+      "IconKey": "home",
+      "Id": "home",
+      "LockEnglishIme": false,
+      "MonitorFpsPreset": false,
+      "Name": "在家模式",
+      "PowerPlanPreference": "balanced"
+    },
+    {
+      "AcDisplayMinutes": 5,
+      "AcSleepMinutes": 15,
+      "ColorHex": "#0A84FF",
+      "DcDisplayMinutes": 3,
+      "DcSleepMinutes": 10,
+      "Description": "快速熄屏护隐私，省电待机",
+      "GameBoost": false,
+      "IconKey": "office",
+      "Id": "office",
+      "LockEnglishIme": false,
+      "MonitorFpsPreset": false,
+      "Name": "办公外出",
+      "PowerPlanPreference": "balanced"
+    },
+    {
+      "AcDisplayMinutes": 0,
+      "AcSleepMinutes": 0,
+      "ColorHex": "#FF375F",
+      "DcDisplayMinutes": 0,
+      "DcSleepMinutes": 0,
+      "Description": "卓越性能、1ms 高精度计时与免打扰",
+      "GameBoost": true,
+      "IconKey": "gamepad",
+      "Id": "gaming",
+      "LockEnglishIme": true,
+      "MonitorFpsPreset": true,
+      "Name": "游戏模式",
+      "PowerPlanPreference": "ultimate"
+    }
+  ],
+  "MonitorFpsPresetValue": 11,
+  "MonitorNormalPresetValue": 0,
+  "MonitorVcpCode": 220,
+  "ShowNotifications": true,
+  "ThemePreference": "auto",
+  "WatchedGameProcesses": [
+    "cs2"
+  ],
+  "WinKeyGuardMode": "game"
+}
