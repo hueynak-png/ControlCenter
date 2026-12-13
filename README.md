@@ -106,6 +106,14 @@ This compiles all four executables in place:
 
 You can also run `build.ps1` inside any individual module folder.
 
+### Running Tests
+
+Run the zero-dependency unit test suite (covers shared IPC memory-mapped snapshots, named pipes, cross-process DDC/CI mutex, `PlatformUtil`, module models, and example config schema validation):
+
+```powershell
+.\run-tests.ps1
+```
+
 ---
 
 ## Technical Architecture
@@ -150,7 +158,7 @@ You can also run `build.ps1` inside any individual module folder.
 - [ ] English / bilingual UI localization (`en-US` & `zh-CN`)
 - [ ] Additional GPU/CPU telemetry providers (AMD ADL / Intel GPU / non-Ryzen-Master fallback)
 - [ ] Expanded HID battery protocol definitions for more 2.4 GHz wireless peripherals
-- [ ] Automated unit and protocol-parser tests in GitHub Actions CI
+- [x] Automated unit tests in GitHub Actions CI (`.\run-tests.ps1`)
 - [ ] Optional MSI / Winget packaging once user adoption grows
 
 ---

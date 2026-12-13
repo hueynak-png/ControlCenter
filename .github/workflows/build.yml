@@ -22,6 +22,11 @@ jobs:
         run: |
           .\build-all.ps1
 
+      - name: Run zero-dependency unit test suite
+        shell: pwsh
+        run: |
+          .\run-tests.ps1
+
       - name: Verify compiled executables and generate SHA-256 checksums
         shell: pwsh
         run: |

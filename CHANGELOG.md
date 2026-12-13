@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Zero-dependency unit test suite (`tests/ControlCenter.Tests.cs` and `run-tests.ps1`) covering shared IPC memory-mapped snapshots, named pipe command server/client, cross-process `DdcCiBus` mutual exclusion, `PlatformUtil`, module models, and `*.example.json` schema validation.
+- Integrated `.\run-tests.ps1` into GitHub Actions CI (`Build Windows Binaries` workflow).
+
+### Fixed
+- Updated `ControlCenter/controlcenter.example.json` to `SchemaVersion: 2` with `EnableAcrylicBackdrop` and `SelfHealingEnabled` fields.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

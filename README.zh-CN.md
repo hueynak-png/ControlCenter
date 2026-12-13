@@ -106,6 +106,14 @@ cd ControlCenter
 
 也可进入任意子目录单独运行对应的 `build.ps1`。
 
+### 运行单元测试
+
+运行零依赖单元测试套件（覆盖跨进程共享内存快照、命名管道、DDC/CI 互斥总线、`PlatformUtil`、核心模型及 4 个示例配置 Schema 校验）：
+
+```powershell
+.\run-tests.ps1
+```
+
 ---
 
 ## 技术架构
@@ -149,7 +157,7 @@ cd ControlCenter
 - [ ] 英文 / 简体中文双语 UI 本地化支持
 - [ ] 扩展更多 CPU / GPU 原生遥测接口（AMD ADL / Intel GPU / 非 Ryzen Master 回退）
 - [ ] 扩充更多 2.4G 无线鼠标/耳机 HID 电量协议适配
-- [ ] 在 GitHub Actions CI 中补充协议解析器与核心逻辑自动化单元测试
+- [x] 在 GitHub Actions CI 中接入自动化单元测试（`.\run-tests.ps1`）
 - [ ] 随用户规模增长提供 MSI / Winget 安装包支持
 
 ---

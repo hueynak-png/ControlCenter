@@ -19,11 +19,12 @@ Before submitting a pull request, please keep the project's core constraints in 
 - .NET Framework 4.0+ (pre-installed on Windows)
 - PowerShell 5.1+
 
-### Building
+### Building & Testing
 Run from the repository root:
 
 ```powershell
 .\build-all.ps1
+.\run-tests.ps1
 ```
 
 Or build an individual module:
@@ -39,6 +40,7 @@ Or build an individual module:
 
 Before opening a pull request:
 - [ ] `.\build-all.ps1` completes with exit code `0` and produces all four executables.
+- [ ] `.\run-tests.ps1` passes all unit tests with exit code `0`.
 - [ ] No local configuration files (`controlcenter.json`, `modes.json`, `miniscreen.json`, `batteryhub.json`), logs, or compiled binaries are committed.
 - [ ] No hardcoded user paths, machine names, or personal identifiers are introduced.
 - [ ] Hardware-specific changes (e.g., new HID battery providers or DDC/CI VCP codes) fail gracefully when the target hardware is not present.
